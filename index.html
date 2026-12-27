@@ -3,122 +3,385 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Satriohaji Istyawan | CRM Web App &amp; Motion Graphic Reels</title>
-  <meta name="description" content="Portofolio Satriohaji Istyawan: Web App CRM Reminder AHASS dan serial animasi 2D Studio ARGON untuk Instagram Reels." />
+  <title>Satriohaji Istyawan | CRM Automation, SOCMAGCY 7-Agent AI &amp; Motion Reels</title>
+  <meta name="description" content="Portofolio Satriohaji Istyawan: otomasi CRM AHASS (3.900+ data/bulan, migrasi Supabase SQL), sistem multi-agent SOCMAGCY (7 bot Rust + SQLite), dan Reels Cahaya Sutoyo &amp; The Midnight Protocol." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/fonts/phosphor-regular.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- SINGLE-LINE STICKY HEADER (70px) -->
+  <!-- FLOATING GLASS PILL HEADER -->
   <header class="site-header">
-    <div class="container nav-bar">
-      <a href="#top" class="brand-link">
-        <span class="brand-square" aria-hidden="true"></span>
-        <span>Satriohaji Istyawan</span>
-      </a>
+    <div class="container">
+      <div class="nav-bar">
+        <a href="#top" class="brand-link">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Satriohaji</span>
+        </a>
 
-      <nav aria-label="Main navigation">
-        <ul class="nav-menu">
-          <li><a href="#crm-workbench" data-i18n="nav_crm">Web CRM</a></li>
-          <li><a href="#argon-reels" data-i18n="nav_reels">Video Reels</a></li>
-          <li><a href="#experience" data-i18n="nav_exp">Pengalaman</a></li>
-          <li><a href="#contact" data-i18n="nav_contact">Kontak</a></li>
-        </ul>
-      </nav>
+        <nav aria-label="Main navigation">
+          <ul class="nav-menu">
+            <li><a href="#selected-work" data-i18n="nav_work">Karya</a></li>
+            <li><a href="#workflow-blueprint" data-i18n="nav_bp">Alur Kerja</a></li>
+            <li><a href="#crm-workbench" data-i18n="nav_crm">Web CRM</a></li>
+            <li><a href="#socmagcy-reels" data-i18n="nav_reels">Reels</a></li>
+            <li><a href="#experience" data-i18n="nav_exp">Pengalaman</a></li>
+          </ul>
+        </nav>
 
-      <div class="nav-controls">
-        <div class="lang-switch" role="group" aria-label="Language switch">
-          <button type="button" class="lang-btn active" id="lang-id" onclick="setLang('id')">ID</button>
-          <button type="button" class="lang-btn" id="lang-en" onclick="setLang('en')">EN</button>
+        <div class="nav-controls">
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <button type="button" class="lang-btn active" id="lang-id" onclick="setLang('id')">ID</button>
+            <button type="button" class="lang-btn" id="lang-en" onclick="setLang('en')">EN</button>
+          </div>
+          <a href="#contact" class="btn btn-ember btn-sm">
+            <span data-i18n="cta_contact">Hubungi</span>
+            <span class="btn-arrow" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+          </a>
         </div>
-        <a href="#contact" class="btn btn-ink btn-sm" data-i18n="cta_contact">Hubungi</a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- ASYMMETRIC SPLIT HERO (Fits 100dvh, Portrait Anchored to #D91312) -->
+    <!-- LAYERED OBSIDIAN + WARM EMBER HERO -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1 class="hero-headline" data-i18n-html="hero_headline">
-            Otomasi CRM &amp; Video <em>Berbasis Data.</em>
-          </h1>
-
-          <p class="hero-subtext" data-i18n="hero_subtext">
-            Satriohaji Istyawan membangun aplikasi pengingat servis ribuan pelanggan sekaligus serial animasi edukasi 2D untuk operasional dealer Honda.
+      <div class="container hero-stage">
+        <div class="hero-eyebrow-row">
+          <p class="hero-location">
+            <span class="hero-dash" aria-hidden="true"></span>
+            <span data-i18n="hero_status">Yogyakarta / Sukoharjo · Open to Remote</span>
           </p>
+          <span class="hero-role-kicker" data-i18n="hero_kicker">CRM Ops · 7-Agent AI · Motion Systems</span>
+        </div>
 
-          <div class="hero-actions">
-            <a href="#crm-workbench" class="btn btn-primary">
-              <span data-i18n="cta_demo">Coba Demo CRM</span>
-              <i class="ph ph-arrow-down" aria-hidden="true"></i>
-            </a>
-            <a href="assets/docs/CV_Satriohaji_Istyawan_ID.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="hero-cv-link">
-              <i class="ph ph-file-pdf" aria-hidden="true"></i>
-              <span data-i18n="cta_cv">Unduh CV</span>
-            </a>
+        <div class="hero-visual-layer">
+          <div class="hero-wordmark" aria-hidden="true">SATRIOHAJI</div>
+          <div class="hero-portrait-wrap" id="portrait-stage">
+            <img
+              src="assets/images/satrio-hero-cutout.png"
+              alt="Potret studio Satriohaji Istyawan"
+              fetchpriority="high"
+              width="849"
+              height="1100"
+            />
           </div>
         </div>
 
-        <div class="hero-portrait-col">
-          <div class="portrait-frame" id="portrait-stage">
-            <img src="assets/images/satrio-portrait.jpg" alt="Potret Satriohaji Istyawan" width="327" height="445" />
-          </div>
-
-          <div class="portrait-meta">
-            <div>
-              <strong>Satriohaji Istyawan</strong>
-              <span id="lens-caption" data-i18n="lens_crm_note"> · CRM Automation &amp; Data Ops</span>
+        <div class="hero-foreground">
+          <div class="hero-copy-box">
+            <h1 class="hero-headline" data-i18n-html="hero_headline">
+              Otomasi CRM &amp; <em>Workflow AI</em> Yang Jalan Rapi.
+            </h1>
+            <p class="hero-subtext" data-i18n="hero_subtext">
+              Dari ide mentah sampai sistem siap pakai: aplikasi pengingat servis ribuan pelanggan, orkestrasi 7 bot SOCMAGCY (Rust + SQLite), dan produksi Reels lintas brand.
+            </p>
+            <div class="hero-actions">
+              <a href="#socmagcy-reels" class="btn btn-ember">
+                <span data-i18n="cta_reels">Tonton Reels</span>
+                <span class="btn-arrow" aria-hidden="true"><i class="ph ph-play"></i></span>
+              </a>
+              <a href="assets/docs/CV_Satriohaji_Istyawan_ID.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark" id="hero-cv-link">
+                <i class="ph ph-file-pdf" aria-hidden="true"></i>
+                <span data-i18n="cta_cv">Unduh CV</span>
+              </a>
             </div>
-            <span class="tabular" style="font-size:0.76rem;">IPK 3.70</span>
           </div>
 
-          <div class="lens-bar" role="tablist" aria-label="Fokus keahlian">
-            <button type="button" class="lens-btn active" data-lens="crm" onclick="selectLens('crm')">
-              <i class="ph ph-database" aria-hidden="true"></i>
-              <span>CRM</span>
-            </button>
-            <button type="button" class="lens-btn" data-lens="reels" onclick="selectLens('reels')">
-              <i class="ph ph-film-slate" aria-hidden="true"></i>
-              <span>Reels</span>
-            </button>
-            <button type="button" class="lens-btn" data-lens="data" onclick="selectLens('data')">
-              <i class="ph ph-chart-bar" aria-hidden="true"></i>
-              <span>Data</span>
-            </button>
+          <div class="hero-proof-side">
+            <div class="hero-glass-card">
+              <div class="hero-proof-metrics">
+                <div class="hero-metric">
+                  <strong>3.900+</strong>
+                  <span data-i18n="hm_1">Data CRM/bulan</span>
+                </div>
+                <div class="hero-metric">
+                  <strong>7 Bot</strong>
+                  <span data-i18n="hm_2">SOCMAGCY AI</span>
+                </div>
+                <div class="hero-metric">
+                  <strong>3.70</strong>
+                  <span data-i18n="hm_3">Cum Laude</span>
+                </div>
+              </div>
+              <div class="hero-proof-note">
+                <span id="lens-caption" data-i18n="lens_crm_note">12-17% konversi · 48-65% WA aktif</span>
+                <span class="badge-ember">FIBAA 2024</span>
+              </div>
+            </div>
+
+            <div class="lens-bar" role="tablist" aria-label="Lompat cepat">
+              <button type="button" class="lens-btn active" data-lens="workflow" onclick="selectLens('workflow')">
+                <i class="ph ph-cpu" aria-hidden="true"></i>
+                <span>7-Agent</span>
+              </button>
+              <button type="button" class="lens-btn" data-lens="crm" onclick="selectLens('crm')">
+                <i class="ph ph-database" aria-hidden="true"></i>
+                <span>Web CRM</span>
+              </button>
+              <button type="button" class="lens-btn" data-lens="reels" onclick="selectLens('reels')">
+                <i class="ph ph-film-slate" aria-hidden="true"></i>
+                <span>Reels</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BORDER-SEPARATED EDITORIAL PROOF LEDGER (Directly below Hero, zero cards) -->
-    <section class="ledger-band" aria-label="Ringkasan hasil nyata">
-      <div class="container ledger-grid">
-        <div class="ledger-cell">
-          <div class="ledger-num">3,900<span>+</span></div>
-          <p class="ledger-desc" data-i18n="ledger_1">Data pelanggan divalidasi dan diproses setiap bulan via Google Sheets &amp; Apps Script.</p>
+    <!-- PROOF MARQUEE TICKER (WCAG 2.2.2 Pause Control) -->
+    <div class="marquee-band" id="marquee-band" aria-label="Ringkasan pencapaian utama">
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <div class="marquee-item"><span>3.900+ Data Pelanggan/Bulan</span><span class="marquee-star" aria-hidden="true">✦</span></div>
+          <div class="marquee-item"><span>12-17% Konversi Servis</span><span class="marquee-star" aria-hidden="true">✦</span></div>
+          <div class="marquee-item"><span>48-65% Validitas WA Aktif</span><span class="marquee-star" aria-hidden="true">✦</span></div>
+          <div class="marquee-item"><span>7-Agent SOCMAGCY · Rust &amp; SQLite</span><span class="marquee-star" aria-hidden="true">✦</span></div>
+          <div class="marquee-item"><span>Cum Laude IPK 3.70 · FIBAA</span><span class="marquee-star" aria-hidden="true">✦</span></div>
+          <div class="marquee-item"><span>3.900+ Data Pelanggan/Bulan</span><span class="marquee-star" aria-hidden="true">✦</span></div>
+          <div class="marquee-item"><span>12-17% Konversi Servis</span><span class="marquee-star" aria-hidden="true">✦</span></div>
+          <div class="marquee-item"><span>48-65% Validitas WA Aktif</span><span class="marquee-star" aria-hidden="true">✦</span></div>
+          <div class="marquee-item"><span>7-Agent SOCMAGCY · Rust &amp; SQLite</span><span class="marquee-star" aria-hidden="true">✦</span></div>
+          <div class="marquee-item"><span>Cum Laude IPK 3.70 · FIBAA</span><span class="marquee-star" aria-hidden="true">✦</span></div>
         </div>
-        <div class="ledger-cell">
-          <div class="ledger-num">12<span>-</span>17%</div>
-          <p class="ledger-desc" data-i18n="ledger_2">Tingkat konversi pengingat servis berkala KPB &amp; reguler pada segmen target.</p>
+      </div>
+      <button type="button" class="marquee-toggle" id="marquee-toggle" onclick="toggleMarquee()">
+        <i class="ph ph-pause" id="marquee-icon" aria-hidden="true"></i>
+        <span id="marquee-label">Jeda</span>
+      </button>
+    </div>
+
+    <!-- SELECTED WORK VISUAL SHOWCASE (Dark Obsidian 2x2 Grid) -->
+    <section id="selected-work" class="showcase-section">
+      <div class="container">
+        <div class="showcase-header reveal">
+          <div>
+            <div class="showcase-kicker" data-i18n="sw_kicker">Selected Work · 2025–2026</div>
+            <h2 class="showcase-title" data-i18n="sw_heading">Sistem &amp; Konten Pilihan</h2>
+          </div>
+          <p class="showcase-lead" data-i18n="sw_lead">
+            Cuplikan langsung aset produksi dari VPS SOCMAGCY (Cahaya Sakti Motor Sutoyo &amp; The Midnight Protocol) serta antarmuka Web CRM operasional AHASS 07064.
+          </p>
         </div>
-        <div class="ledger-cell">
-          <div class="ledger-num">10<span>+</span></div>
-          <p class="ledger-desc" data-i18n="ledger_3">Episode animasi 2D procedural Reels seri Nadia &amp; Oli diproduksi dengan Remotion.</p>
-        </div>
-        <div class="ledger-cell">
-          <div class="ledger-num">100<span>%</span></div>
-          <p class="ledger-desc" data-i18n="ledger_4">Kepatuhan audit operasional dan alur komunikasi sesuai standar Astra NOS.</p>
+
+        <div class="showcase-grid reveal">
+          <!-- Card 1: AHASS CRM -->
+          <article class="work-card">
+            <div class="work-media work-media-crm" aria-hidden="true">
+              <div class="crm-mini-chrome">
+                <span>CRM CSM SUTOYO · AHASS 07064</span>
+                <span>Apps Script → Supabase SQL</span>
+              </div>
+              <div class="crm-mini-kpis">
+                <div class="crm-mini-stat">
+                  <strong>3.900+</strong>
+                  <span>Data/bulan</span>
+                </div>
+                <div class="crm-mini-stat emerald">
+                  <strong>12-17%</strong>
+                  <span>Konversi</span>
+                </div>
+                <div class="crm-mini-stat blue">
+                  <strong>48-65%</strong>
+                  <span>WA Aktif</span>
+                </div>
+              </div>
+              <div class="crm-mini-bars">
+                <span style="height:42%"></span><span style="height:58%"></span><span style="height:48%"></span>
+                <span style="height:76%"></span><span style="height:64%"></span><span style="height:88%"></span>
+                <span style="height:70%"></span><span style="height:96%"></span><span style="height:82%"></span>
+                <span style="height:91%"></span>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-tags">
+                <span class="work-tag ember">Live Operations</span>
+                <span class="work-tag">Apps Script</span>
+                <span class="work-tag">Fonnte API</span>
+              </div>
+              <h3 data-i18n="sw_1_title">Web App CRM Reminder AHASS</h3>
+              <p data-i18n="sw_1_desc">Mengganti follow-up WhatsApp manual satu per satu dengan antrean batch asinkron, scoring segmen, dan dasbor monitoring bulanan.</p>
+              <a href="#crm-workbench" class="work-link">
+                <span data-i18n="sw_open_demo">Coba replika interaktif</span>
+                <i class="ph ph-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: The Midnight Protocol -->
+          <article class="work-card">
+            <div class="work-media">
+              <img src="assets/images/showcase-midnight.jpg" alt="Thumbnail dokumenter The Midnight Protocol kasus Lead Masks 1966" loading="lazy" width="1280" height="720" />
+            </div>
+            <div class="work-body">
+              <div class="work-tags">
+                <span class="work-tag ember">SOCMAGCY · Shorts</span>
+                <span class="work-tag">Remotion V6</span>
+                <span class="work-tag">Audio -14.5 LUFS</span>
+              </div>
+              <h3 data-i18n="sw_2_title">The Midnight Protocol: Lead Masks 1966</h3>
+              <p data-i18n="sw_2_desc">Produksi investigasi arsip 16:9 plus 3 Shorts vertikal 9:16 lengkap dengan riset fakta, rekonstruksi visual, dan audit QA Veto.</p>
+              <a href="#socmagcy-reels" onclick="filterReelChannel('midnight')" class="work-link">
+                <span data-i18n="sw_watch_midnight">Putar 3 Shorts</span>
+                <i class="ph ph-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3: Honda BeAT Street Campaign Feed -->
+          <article class="work-card">
+            <div class="work-media work-media-contain warm">
+              <img src="assets/images/showcase-csm-campaign.jpg" alt="Desain feed kampanye Honda BeAT Street Cahaya Sakti Motor Sutoyo" loading="lazy" width="960" height="1200" />
+            </div>
+            <div class="work-body">
+              <div class="work-tags">
+                <span class="work-tag ember">Cahaya Sutoyo</span>
+                <span class="work-tag">Feed 1080×1350</span>
+                <span class="work-tag">Multi-Unit</span>
+              </div>
+              <h3 data-i18n="sw_3_title">Kampanye Produk H1 Honda BeAT Street</h3>
+              <p data-i18n="sw_3_desc">Visual feed multi-varian (Matte Black, Glossy Grey, Matte Brown) untuk dealer resmi Honda Yogyakarta dengan komposisi studio dan copy siap tayang.</p>
+              <a href="#socmagcy-reels" onclick="filterReelChannel('csm')" class="work-link">
+                <span data-i18n="sw_watch_csm">Putar Reels Cahaya Sutoyo</span>
+                <i class="ph ph-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 4: Carousel System -->
+          <article class="work-card">
+            <div class="work-media work-media-contain">
+              <img src="assets/images/showcase-carousel.jpg" alt="Desain slide pembuka carousel edukasi berkendara kabut dan hujan" loading="lazy" width="1080" height="1350" />
+            </div>
+            <div class="work-body">
+              <div class="work-tags">
+                <span class="work-tag ember">Agent Canvas</span>
+                <span class="work-tag">Carousel 1080×1350</span>
+                <span class="work-tag">Safe-Zone QA</span>
+              </div>
+              <h3 data-i18n="sw_4_title">Pipeline Carousel Edukasi Harian</h3>
+              <p data-i18n="sw_4_desc">Alur desain slide otomatis yang di-audit Veto (tonal range, safe-zone, dan konsistensi copy) sebelum masuk antrean tayang.</p>
+              <a href="#workflow-blueprint" class="work-link">
+                <span data-i18n="sw_open_flow">Lihat alur 7-agent</span>
+                <i class="ph ph-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 1: CRM CSM SUTOYO INTERACTIVE WORKBENCH -->
-    <section id="crm-workbench" class="section">
+    <!-- SECTION 1: SCROLL-DRIVEN BUSINESS PROCESS BLUEPRINT (Light Alabaster) -->
+    <section id="workflow-blueprint" class="section-light bp-section">
       <div class="container">
         <div class="section-intro reveal">
+          <div class="section-kicker-light" data-i18n="bp_kicker">Workflow Architecture</div>
+          <h2 class="section-heading" data-i18n="bp_heading">Dari Ide ke Alur Semi-Otomatis</h2>
+          <p class="section-lead" data-i18n="bp_lead">
+            Scroll ke bawah atau klik tahapnya untuk melihat bagaimana kerjaan manual diubah menjadi pipeline 7 bot yang terukur, tetap melewati approval manusia sebelum tayang.
+          </p>
+        </div>
+
+        <div class="bp-switch reveal" role="tablist" aria-label="Pilih arsitektur workflow">
+          <button type="button" class="bp-switch-btn active" id="bp-tab-socmagcy" onclick="switchBpPipeline('socmagcy')">
+            <i class="ph ph-cpu" aria-hidden="true"></i>
+            <span data-i18n="bp_tab_socmagcy">SOCMAGCY · 7-Agent AI QA</span>
+          </button>
+          <button type="button" class="bp-switch-btn" id="bp-tab-crm" onclick="switchBpPipeline('crm')">
+            <i class="ph ph-database" aria-hidden="true"></i>
+            <span data-i18n="bp_tab_crm">AHASS CRM · Outreach &amp; SQL</span>
+          </button>
+        </div>
+
+        <div class="bp-grid">
+          <div class="bp-steps" id="bp-steps-list">
+            <div class="bp-rail" aria-hidden="true"><div class="bp-rail-fill" id="bp-rail-fill"></div></div>
+          </div>
+
+          <aside class="bp-sticky-stage" aria-live="polite">
+            <div class="bp-stage-top">
+              <div class="bp-live-badge">
+                <span class="dot" aria-hidden="true"></span>
+                <span id="bp-pipeline-badge">SOCMAGCY · 7 Bots · Rust + SQLite</span>
+              </div>
+              <span class="bp-stage-counter" id="bp-stage-counter">01 / 05</span>
+            </div>
+
+            <div class="bp-stage-body">
+              <div class="bp-svg-wrap">
+                <svg class="bp-svg" id="bp-svg" viewBox="0 0 500 104" role="img" aria-label="Diagram alur workflow 5 tahap">
+                  <line class="bp-edge" id="bp-edge-0" x1="56" y1="42" x2="152" y2="42" />
+                  <line class="bp-edge" id="bp-edge-1" x1="152" y1="42" x2="248" y2="42" />
+                  <line class="bp-edge" id="bp-edge-2" x1="248" y1="42" x2="344" y2="42" />
+                  <line class="bp-edge" id="bp-edge-3" x1="344" y1="42" x2="440" y2="42" />
+                  <g class="bp-node" id="bp-node-0" onclick="setBpStep(0)">
+                    <circle class="bp-node-ring" cx="56" cy="42" r="21" />
+                    <circle class="bp-node-circle" cx="56" cy="42" r="20" />
+                    <text class="bp-node-num" x="56" y="42">01</text>
+                    <text class="bp-node-lbl" id="bp-node-lbl-0" x="56" y="80">Riset</text>
+                  </g>
+                  <g class="bp-node" id="bp-node-1" onclick="setBpStep(1)">
+                    <circle class="bp-node-ring" cx="152" cy="42" r="21" />
+                    <circle class="bp-node-circle" cx="152" cy="42" r="20" />
+                    <text class="bp-node-num" x="152" y="42">02</text>
+                    <text class="bp-node-lbl" id="bp-node-lbl-1" x="152" y="80">Konteks</text>
+                  </g>
+                  <g class="bp-node" id="bp-node-2" onclick="setBpStep(2)">
+                    <circle class="bp-node-ring" cx="248" cy="42" r="21" />
+                    <circle class="bp-node-circle" cx="248" cy="42" r="20" />
+                    <text class="bp-node-num" x="248" y="42">03</text>
+                    <text class="bp-node-lbl" id="bp-node-lbl-2" x="248" y="80">Produksi</text>
+                  </g>
+                  <g class="bp-node" id="bp-node-3" onclick="setBpStep(3)">
+                    <circle class="bp-node-ring" cx="344" cy="42" r="21" />
+                    <circle class="bp-node-circle" cx="344" cy="42" r="20" />
+                    <text class="bp-node-num" x="344" y="42">04</text>
+                    <text class="bp-node-lbl" id="bp-node-lbl-3" x="344" y="80">Gate QA</text>
+                  </g>
+                  <g class="bp-node" id="bp-node-4" onclick="setBpStep(4)">
+                    <circle class="bp-node-ring" cx="440" cy="42" r="21" />
+                    <circle class="bp-node-circle" cx="440" cy="42" r="20" />
+                    <text class="bp-node-num" x="440" y="42">05</text>
+                    <text class="bp-node-lbl" id="bp-node-lbl-4" x="440" y="80">Arsip</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div>
+                <h3 class="bp-stage-title" id="bp-stage-title">Riset Tren &amp; Brief Terstruktur</h3>
+                <p class="bp-stage-summary" id="bp-stage-summary"></p>
+              </div>
+
+              <div class="bp-io-grid" id="bp-stage-io"></div>
+              <div class="bp-chips" id="bp-stage-chips"></div>
+              <pre class="bp-code" id="bp-stage-log"></pre>
+
+              <div class="bp-stage-foot">
+                <span class="bp-note" id="bp-stage-note">Ilustrasi alur &amp; log anonim (bukan live feed VPS).</span>
+                <div class="bp-nav-btns">
+                  <button type="button" class="bp-ctrl-btn" id="bp-prev-btn" onclick="stepBp(-1)" aria-label="Tahap sebelumnya">
+                    <i class="ph ph-caret-left" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" class="bp-ctrl-btn" id="bp-next-btn" onclick="stepBp(1)" aria-label="Tahap berikutnya">
+                    <i class="ph ph-caret-right" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CRM CSM SUTOYO INTERACTIVE WORKBENCH (Light Alabaster) -->
+    <section id="crm-workbench" class="section-light crm-section">
+      <div class="container">
+        <div class="section-intro reveal">
+          <div class="section-kicker-light" data-i18n="crm_kicker">Interactive App Replica</div>
           <h2 class="section-heading" data-i18n="crm_heading">Web App CRM Reminder AHASS</h2>
           <p class="section-lead" data-i18n="crm_lead">
             Dibangun untuk operasional PT Cahaya Sakti Chandra Motor (AHASS 07064). Menggantikan klik manual WhatsApp satu per satu dengan antarmuka modular SPA, antrean Fonnte API asinkron, dan dasbor konversi servis.
@@ -127,12 +390,11 @@
             <span class="stack-chip">Google Apps Script</span>
             <span class="stack-chip">Modular SSI SPA</span>
             <span class="stack-chip">Fonnte API</span>
-            <span class="stack-chip">SQL (JDBC) + Sheets</span>
+            <span class="stack-chip">Supabase SQL (Migrating)</span>
             <span class="stack-chip">Async Queue Worker</span>
           </div>
         </div>
 
-        <!-- AUTHENTIC CRM CSM SUTOYO REPLICA (Anonymized Dummy Data) -->
         <div class="workbench reveal">
           <div class="workbench-topbar">
             <div class="wb-identity">
@@ -144,11 +406,10 @@
           </div>
 
           <div class="workbench-body">
-            <!-- SIDEBAR NAV (Matches PartialSidebar.html) -->
             <aside class="wb-sidebar">
               <div>
                 <div class="csm-brand">
-                  <img src="assets/images/logo-csm.jpg" alt="Logo Cahaya Sakti Motor" class="csm-logo" width="38" height="38" />
+                  <img src="assets/images/logo-csm.jpg" alt="Logo Cahaya Sakti Motor" class="csm-logo" width="38" height="38" loading="lazy" />
                   <div class="csm-brand-text">
                     <h4>CRM CSM SUTOYO</h4>
                     <p>AHASS 07064 · Sutoyo</p>
@@ -184,7 +445,7 @@
             </aside>
 
             <div class="wb-main">
-              <!-- TAB 1 (DEFAULT): DASHBOARD MONITORING (Matches PartialTabDashboard.html + dRenderReg/Kpb/KpbDb) -->
+              <!-- TAB 1: DASHBOARD -->
               <div id="wb-view-dash">
                 <div class="dash-subbar">
                   <button type="button" class="dash-sub-btn active" id="dsub-REGULER" onclick="setDashModul('REGULER')">Reguler</button>
@@ -220,7 +481,7 @@
                 <div id="d-body"></div>
               </div>
 
-              <!-- TAB 2: TUGAS KPB (Matches PartialTabKpb.html) -->
+              <!-- TAB 2: TUGAS KPB -->
               <div id="wb-view-kpb" hidden>
                 <div class="dash-kpi-4">
                   <div class="crm-kpi-card sand">
@@ -248,7 +509,6 @@
                     <option value="PROSPECT">PROSPECT</option>
                     <option value="REGULAR">REGULAR</option>
                   </select>
-
                   <select id="wb-filter-kpb" class="wb-select" aria-label="Filter KPB" onchange="renderWbTable()">
                     <option value="">Semua Jenis</option>
                     <option value="ASS1">ASS1</option>
@@ -256,17 +516,14 @@
                     <option value="ASS3">ASS3</option>
                     <option value="ASS4">ASS4</option>
                   </select>
-
                   <div class="wb-search-wrap">
                     <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
                     <input id="wb-search" class="wb-input" type="text" placeholder="Cari No Polisi, Nama, Tipe..." oninput="renderWbTable()" />
                   </div>
-
                   <button type="button" class="crm-btn-forest" onclick="runBulkQueue('kpb')">
                     <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i>
                     <span data-i18n="wb_send_btn">Kirim Antrean WA</span>
                   </button>
-
                   <button type="button" class="crm-btn-dark" onclick="resetWbDemo('kpb')" title="Reset demo">
                     <i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>
                   </button>
@@ -301,7 +558,7 @@
                 </div>
               </div>
 
-              <!-- TAB 3: DB REGULER (Matches PartialTabReguler.html) -->
+              <!-- TAB 3: DB REGULER -->
               <div id="wb-view-reg" hidden>
                 <div class="dash-kpi-5">
                   <div class="crm-kpi-card lime">
@@ -334,24 +591,20 @@
                     <option value="REGULAR">REGULAR</option>
                     <option value="PASIF CUSTOMER">PASIF CUSTOMER</option>
                   </select>
-
                   <select id="reg-filter-wa" class="wb-select" aria-label="Filter status WA" onchange="renderRegTable()">
                     <option value="">Semua Status WA</option>
                     <option value="EXISTING">WA Existing</option>
                     <option value="BELUM DICEK">WA Belum Dicek</option>
                     <option value="NON EXIST">WA Non Exist</option>
                   </select>
-
                   <div class="wb-search-wrap">
                     <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
                     <input id="reg-search" class="wb-input" type="text" placeholder="Cari No Polisi, Nama, M1-M16..." oninput="renderRegTable()" />
                   </div>
-
                   <button type="button" class="crm-btn-forest" onclick="runBulkQueue('reg')">
                     <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i>
                     <span>Kirim Antrean WA</span>
                   </button>
-
                   <button type="button" class="crm-btn-dark" onclick="resetWbDemo('reg')" title="Reset demo reguler">
                     <i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>
                   </button>
@@ -386,7 +639,7 @@
                 </div>
               </div>
 
-              <!-- TAB 4: TEMPLATE WA (Matches PartialTabTemplate.html) -->
+              <!-- TAB 4: TEMPLATE WA -->
               <div id="wb-view-tpl" hidden>
                 <div class="composer-grid">
                   <div>
@@ -449,7 +702,6 @@ Balas pesan ini untuk booking servis tanpa antre di AHASS 07064 Cahaya Sakti Mot
           </div>
         </div>
 
-        <!-- BORDERLESS 3-COLUMN ARCHITECTURE LEDGER -->
         <div class="arch-ledger reveal">
           <div class="arch-col">
             <h3 class="arch-head">
@@ -470,27 +722,52 @@ Balas pesan ini untuk booking servis tanpa antre di AHASS 07064 Cahaya Sakti Mot
               <i class="ph ph-database" aria-hidden="true"></i>
               <span data-i18n="arch_3_title">Dual-Mode Data Layer</span>
             </h3>
-            <p data-i18n="arch_3_desc">Abstraksi akses data untuk Google Sheets dan SQL (JDBC), menyimpan master KPB, snapshot nota servis, serta log follow-up append-only dengan proteksi sesi Auth.gs.</p>
+            <p data-i18n="arch_3_desc">Abstraksi akses data dari Google Sheets yang sedang dimigrasikan ke Supabase SQL, menyimpan master KPB, snapshot nota servis, dan log follow-up append-only dengan Auth.gs.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: STUDIO ARGON INTERACTIVE SCREENING ROOM -->
-    <section id="argon-reels" class="section">
+    <!-- SECTION 3: SOCMAGCY 7-AGENT REELS & MOTION SHOWCASE (Dark Obsidian Stage) -->
+    <section id="socmagcy-reels" class="reels-section">
       <div class="container">
         <div class="section-intro reveal">
-          <h2 class="section-heading" data-i18n="reels_heading">Studio ARGON: Serial Reels Nadia &amp; Oli</h2>
+          <div class="showcase-kicker" data-i18n="reels_kicker">SOCMAGCY · Multi-Brand Reels Output</div>
+          <h2 class="section-heading" data-i18n="reels_heading">SOCMAGCY: 7-Agent Reels &amp; Motion Showcase</h2>
           <p class="section-lead" data-i18n="reels_lead">
-            Sistem produksi video vertikal 9:16 untuk edukasi otomotif Honda AHASS. Menggunakan Flat Vector 2D Procedural SVG di Remotion (React + TypeScript), lip-sync akustik otomatis, kamera 2.5D, dan validasi fakta teknis manual resmi AHM.
+            Seluruh Reels vertikal 9:16 ini diproduksi lewat sistem 7 bot SOCMAGCY (Rust + SQLite di Linux VPS): mulai riset tren Scout, naskah Scribe, render AlphaCut, QA anti-slop Veto, hingga persetujuan manusia di #approval-gate.
           </p>
+
+          <div class="channel-filter-bar" role="group" aria-label="Filter channel Reels">
+            <button type="button" class="channel-pill active" id="ch-btn-all" onclick="filterReelChannel('all')">
+              <i class="ph ph-squares-four" aria-hidden="true"></i>
+              <span>Semua (6)</span>
+            </button>
+            <button type="button" class="channel-pill" id="ch-btn-csm" onclick="filterReelChannel('csm')">
+              <i class="ph ph-wrench" aria-hidden="true"></i>
+              <span>Cahaya Sutoyo (3)</span>
+            </button>
+            <button type="button" class="channel-pill" id="ch-btn-midnight" onclick="filterReelChannel('midnight')">
+              <i class="ph ph-moon-stars" aria-hidden="true"></i>
+              <span>The Midnight Protocol (3)</span>
+            </button>
+          </div>
         </div>
 
         <div class="screening-room reveal">
-          <!-- LEFT: LIVE STICKY 9:16 VIDEO STAGE (Zero overlaid badges on video!) -->
           <div class="stage-column">
             <div class="video-stage">
-              <video id="stage-video" playsinline preload="metadata" poster="assets/posters/fisika-rem.jpg" src="assets/videos/fisika-rem.mp4" onclick="togglePlayStage()"></video>
+              <video
+                id="stage-video"
+                playsinline
+                loading="lazy"
+                preload="none"
+                width="360"
+                height="640"
+                poster="assets/posters/csm-ban-tubeless.jpg"
+                src="assets/videos/csm-ban-tubeless.mp4"
+                onclick="togglePlayStage()"
+              ></video>
             </div>
 
             <div class="player-dock">
@@ -512,10 +789,10 @@ Balas pesan ini untuk booking servis tanpa antre di AHASS 07064 Cahaya Sakti Mot
                 </div>
 
                 <div class="dock-right">
-                  <button type="button" class="dock-btn" onclick="stepEpisode(-1)" aria-label="Episode sebelumnya">
+                  <button type="button" class="dock-btn" onclick="stepEpisode(-1)" aria-label="Reel sebelumnya">
                     <i class="ph ph-caret-up" aria-hidden="true"></i>
                   </button>
-                  <button type="button" class="dock-btn" onclick="stepEpisode(1)" aria-label="Episode berikutnya">
+                  <button type="button" class="dock-btn" onclick="stepEpisode(1)" aria-label="Reel berikutnya">
                     <i class="ph ph-caret-down" aria-hidden="true"></i>
                   </button>
                 </div>
@@ -523,10 +800,10 @@ Balas pesan ini untuk booking servis tanpa antre di AHASS 07064 Cahaya Sakti Mot
             </div>
           </div>
 
-          <!-- RIGHT: ACTIVE EPISODE SPEC + PLAYLIST / PIPELINE SWITCHER -->
           <div class="reel-right-col">
             <div class="now-playing-box">
-              <h3 class="now-playing-title" id="active-ep-title">Fisika Rem Saat Nikung</h3>
+              <span class="now-playing-channel" id="active-ep-channel">Cahaya Sutoyo</span>
+              <h3 class="now-playing-title" id="active-ep-title">3 Biang Kerok Ban Tubeless Kempes Pelan</h3>
               <p class="now-playing-desc" id="active-ep-desc"></p>
               <div class="stack-inline" id="active-ep-tags"></div>
             </div>
@@ -534,50 +811,72 @@ Balas pesan ini untuk booking servis tanpa antre di AHASS 07064 Cahaya Sakti Mot
             <div class="room-tabs" role="tablist">
               <button type="button" class="room-tab active" id="room-tab-list" onclick="switchRoomTab('list')">
                 <i class="ph ph-film-slate" aria-hidden="true"></i>
-                <span data-i18n="room_tab_list">Daftar Episode (6)</span>
+                <span id="room-list-label">Daftar Reels (6)</span>
               </button>
               <button type="button" class="room-tab" id="room-tab-pipe" onclick="switchRoomTab('pipe')">
                 <i class="ph ph-cpu" aria-hidden="true"></i>
-                <span data-i18n="room_tab_pipe">Pipeline &amp; Karakter</span>
+                <span data-i18n="room_tab_pipe">7-Bot Agent SOCMAGCY</span>
               </button>
             </div>
 
-            <!-- PANEL A: EPISODE PLAYLIST -->
             <div id="room-panel-list" class="episode-list"></div>
 
-            <!-- PANEL B: PIPELINE & CHARACTER CAST INSPECTOR -->
             <div id="room-panel-pipe" hidden>
-              <div class="pipeline-grid">
-                <div class="pipe-item">
-                  <h4><i class="ph ph-sparkle" aria-hidden="true"></i> Nadia (Pengendara Awam)</h4>
-                  <p data-i18n="pipe_nadia">Karakter utama procedural SVG dengan 7 pose paten (idle, handlebar, shocked, facepalm, thumbsUp, point, explaining) serta kedipan mata dan squash-stretch otomatis.</p>
-                  <div class="swatch-bar" aria-label="Palet warna Nadia">
-                    <span class="swatch" style="background:#D49566;" title="#D49566"></span>
-                    <span class="swatch" style="background:#E8553E;" title="#E8553E"></span>
-                    <span class="swatch" style="background:#E60012;" title="#E60012"></span>
-                    <span class="swatch" style="background:#1E1E24;" title="#1E1E24"></span>
+              <div class="agent-grid">
+                <div class="agent-card">
+                  <div class="agent-card-head">
+                    <h4><i class="ph ph-compass" aria-hidden="true"></i> Atlas</h4>
+                    <span class="agent-channel">#planner · #client-*</span>
                   </div>
+                  <p data-i18n="ag_atlas">Kapten Utama &amp; orchestrator lintas divisi. Menjaga scope-lock tiap brand, preflight check, dan delegasi tugas 1 mention per pesan.</p>
                 </div>
 
-                <div class="pipe-item">
-                  <h4><i class="ph ph-sparkle" aria-hidden="true"></i> Oli (Maskot Pelumas)</h4>
-                  <p data-i18n="pipe_oli">Mentor sains otomotif berbentuk tetesan pelumas dengan siklus gerak mengapung berbasis sinus, pointer stick kayu untuk diagram, serta ekspresi peringatan bahaya.</p>
-                  <div class="swatch-bar" aria-label="Palet warna Oli">
-                    <span class="swatch" style="background:#FDE68A;" title="#FDE68A"></span>
-                    <span class="swatch" style="background:#F59E0B;" title="#F59E0B"></span>
-                    <span class="swatch" style="background:#EA580C;" title="#EA580C"></span>
-                    <span class="swatch" style="background:#991B1B;" title="#991B1B"></span>
+                <div class="agent-card">
+                  <div class="agent-card-head">
+                    <h4><i class="ph ph-magnifying-glass" aria-hidden="true"></i> Scout</h4>
+                    <span class="agent-channel">#riset-trend</span>
                   </div>
+                  <p data-i18n="ag_scout">Riset tren berbasis data &amp; visual intelligence. Wajib kirim 3 angle kontras (Ride the Wave, Twist, Rule-Breaker) tanpa mengarang metrik.</p>
                 </div>
 
-                <div class="pipe-item">
-                  <h4><i class="ph ph-terminal-window" aria-hidden="true"></i> Remotion &amp; Acoustic Lip-Sync</h4>
-                  <p data-i18n="pipe_tech">Render kode React/TypeScript murni beresolusi tajam dengan kamera virtual 2.5D, speaker gating lip-sync dari amplitudo audio, dan subtitle karaoke kata-per-kata.</p>
+                <div class="agent-card">
+                  <div class="agent-card-head">
+                    <h4><i class="ph ph-pen-nib" aria-hidden="true"></i> Scribe</h4>
+                    <span class="agent-channel">on-mention</span>
+                  </div>
+                  <p data-i18n="ag_scribe">Penulis naskah &amp; copywriter direct-response. Patuh sop_voice.md per klien (gaya santai AHASS vs dokumenter investigasi Midnight Protocol).</p>
                 </div>
 
-                <div class="pipe-item">
-                  <h4><i class="ph ph-list-checks" aria-hidden="true"></i> Zero Hallucination QA</h4>
-                  <p data-i18n="pipe_qa">Setiap penjelasan mekanikal (CVT, vapor lock, viscous filter, Bernoulli) diverifikasi terhadap manual servis resmi Honda (AHM) dan standar SAE sebelum render final.</p>
+                <div class="agent-card">
+                  <div class="agent-card-head">
+                    <h4><i class="ph ph-film-strip" aria-hidden="true"></i> AlphaCut</h4>
+                    <span class="agent-channel">#produksi-video</span>
+                  </div>
+                  <p data-i18n="ag_alphacut">Director video 9:16 &amp; 16:9 berbasis Remotion Kit v2, 6-Pass Aesthetic Compositor, dan target Motion Quality Score minimal 7,5.</p>
+                </div>
+
+                <div class="agent-card">
+                  <div class="agent-card-head">
+                    <h4><i class="ph ph-palette" aria-hidden="true"></i> Canvas</h4>
+                    <span class="agent-channel">#produksi-feed</span>
+                  </div>
+                  <p data-i18n="ag_canvas">Desainer feed &amp; carousel 1080×1350. Patuh brand_kit.json, safe-zone, dan circuit breaker anti-halusinasi produk otomotif.</p>
+                </div>
+
+                <div class="agent-card">
+                  <div class="agent-card-head">
+                    <h4><i class="ph ph-shield-check" aria-hidden="true"></i> Veto</h4>
+                    <span class="agent-channel">#qa-review</span>
+                  </div>
+                  <p data-i18n="ag_veto">Auditor QA anti-slop 4 pilar (100 poin: Teknis, Visual/Motion, Brand/Caption, Retensi). Lulus minimal 85 sebelum masuk #approval-gate.</p>
+                </div>
+
+                <div class="agent-card full">
+                  <div class="agent-card-head">
+                    <h4><i class="ph ph-wrench" aria-hidden="true"></i> Forge + Rust/SQLite Guardrails</h4>
+                    <span class="agent-channel">#web-dev · Linux VPS</span>
+                  </div>
+                  <p data-i18n="ag_forge">Menjaga reliabilitas pipeline &amp; infra: auto-heal berbasis bukti transcript, SQLite Loop-Guard anti-putar antar-bot, Silent Taste Learning per klien (taste_ledger.md), dan Strict Client Scope-Lock agar gaya Cahaya Sutoyo dan The Midnight Protocol tidak pernah tercampur.</p>
                 </div>
               </div>
             </div>
@@ -586,10 +885,11 @@ Balas pesan ini untuk booking servis tanpa antre di AHASS 07064 Cahaya Sakti Mot
       </div>
     </section>
 
-    <!-- SECTION 3: EXPERIENCE & INTERACTIVE SKILL CROSS-FILTER -->
-    <section id="experience" class="section">
+    <!-- SECTION 4: EXPERIENCE & SKILL CROSS-FILTER (Light Alabaster) -->
+    <section id="experience" class="section-light exp-section">
       <div class="container">
         <div class="section-intro reveal">
+          <div class="section-kicker-light" data-i18n="exp_kicker">Track Record</div>
           <h2 class="section-heading" data-i18n="exp_heading">Rekam Jejak &amp; Keahlian</h2>
           <p class="section-lead" data-i18n="exp_lead">
             Pilih salah satu keahlian di sisi kiri untuk menyaring pengalaman dan proyek nyata yang membuktikannya.
@@ -604,25 +904,37 @@ Balas pesan ini untuk booking servis tanpa antre di AHASS 07064 Cahaya Sakti Mot
             <div class="skill-filter-group" id="skill-filter-group">
               <button type="button" class="skill-pill active" data-skill="all" onclick="filterSkill('all')">Semua</button>
               <button type="button" class="skill-pill" data-skill="crm" onclick="filterSkill('crm')">CRM &amp; Apps Script</button>
+              <button type="button" class="skill-pill" data-skill="ai" onclick="filterSkill('ai')">AI &amp; Workflow</button>
               <button type="button" class="skill-pill" data-skill="data" onclick="filterSkill('data')">Excel, SQL &amp; Python</button>
               <button type="button" class="skill-pill" data-skill="video" onclick="filterSkill('video')">Remotion &amp; Video</button>
               <button type="button" class="skill-pill" data-skill="sop" onclick="filterSkill('sop')">Audit SOP &amp; PR</button>
             </div>
 
             <div class="skill-proof-note" id="skill-proof-note" data-i18n="proof_all">
-              Menampilkan seluruh pengalaman kerja, proyek data analytics, kepemimpinan organisasi, pendidikan S1 Komunikasi (IPK 3.70), dan sertifikasi resmi.
+              Menampilkan seluruh pengalaman kerja, workflow 7-bot SOCMAGCY, proyek data analytics, kepemimpinan organisasi, pendidikan S1 Komunikasi (Cum Laude, IPK 3.70, FIBAA), dan sertifikasi resmi.
             </div>
           </aside>
 
           <div class="exp-list" id="exp-list">
-            <article class="exp-entry" data-tags="crm data video sop">
+            <article class="exp-entry" data-tags="crm data video sop ai">
               <div class="exp-row-head">
                 <h4>PIC Customer Relationship Management (CRM)</h4>
                 <span class="exp-period">Sep 2025 - Present</span>
               </div>
               <div class="exp-org">PT Cahaya Sakti Chandra Motor (Dealer Resmi Honda) · Yogyakarta</div>
               <p class="exp-desc" data-i18n="exp_1">
-                Merancang dashboard pengingat servis otomatis (Google Sheets, Apps Script, Fonnte API) untuk 3.900+ pelanggan/bulan, mengelompokkan segmen pelanggan (konversi 12-17%), menjalankan audit kepatuhan Astra NOS, dan memproduksi minimal 30 konten digital bulanan beserta serial Reels.
+                Merancang dashboard pengingat servis otomatis (Google Sheets, Apps Script, Fonnte API; sedang migrasi ke Supabase SQL) untuk 3.900+ pelanggan/bulan. Menjaga validitas nomor WA aktif 48-65% dan konversi servis 12-17% di segmen target, menjalankan audit SOP Astra NOS, mengelola copy Meta Ads CTWA, rekap CSV Meta Business Suite, serta minimal 30 konten digital bulanan.
+              </p>
+            </article>
+
+            <article class="exp-entry" data-tags="ai data video sop">
+              <div class="exp-row-head">
+                <h4>SOCMAGCY — 7-Agent AI Content &amp; QA System</h4>
+                <span class="exp-period">2026</span>
+              </div>
+              <div class="exp-org">Rust · SQLite · Linux VPS · Remotion</div>
+              <p class="exp-desc" data-i18n="exp_socmagcy">
+                Merancang sistem orkestrasi 7 bot (Atlas, Scout, Scribe, AlphaCut, Canvas, Veto, Forge) untuk produksi Reels, Shorts, dan carousel lintas brand lengkap dengan Loop-Guard SQLite, Auto-Heal, taste_ledger.md terpisah per klien, dan human approval gate di #approval-gate.
               </p>
             </article>
 
@@ -662,11 +974,11 @@ Balas pesan ini untuk booking servis tanpa antre di AHASS 07064 Cahaya Sakti Mot
             <article class="exp-entry" data-tags="data sop">
               <div class="exp-row-head">
                 <h4 data-i18n="edu_head">S1 Ilmu Komunikasi (Public Relations) &amp; Sertifikasi</h4>
-                <span class="exp-period">2025 · IPK 3.70 / 4.00</span>
+                <span class="exp-period">Mei 2025 · IPK 3.70 (Cum Laude)</span>
               </div>
-              <div class="exp-org">UPN "Veteran" Yogyakarta</div>
+              <div class="exp-org">UPN &ldquo;Veteran&rdquo; Yogyakarta · FIBAA Accredited (2024-2029)</div>
               <p class="exp-desc" data-i18n="exp_5">
-                Tersertifikasi Public Relations Officer (BNSP 2024), Business Data Analytics (Bitlabs Academy 2024), dan Business Development Bootcamp (Rocket Digital Academy 2025).
+                Lulus Dengan Pujian (152 SKS, terakreditasi internasional FIBAA). Tersertifikasi Public Relations Officer (BNSP 2024), Business Data Analytics (Bitlabs Academy 2024), dan Business Development Bootcamp (Rocket Digital Academy 2025).
               </p>
             </article>
           </div>
@@ -674,31 +986,33 @@ Balas pesan ini untuk booking servis tanpa antre di AHASS 07064 Cahaya Sakti Mot
       </div>
     </section>
 
-    <!-- SECTION 4: CLOSING CONTACT BAND (Unified Light Studio Surface) -->
+    <!-- SECTION 5: CLOSING CONTACT BAND (Dark Obsidian + Ember Glow) -->
     <section id="contact" class="contact-section">
       <div class="container">
         <div class="contact-grid reveal">
           <div>
+            <div class="showcase-kicker" data-i18n="contact_kicker">Get In Touch</div>
             <h2 class="contact-title" data-i18n="contact_heading">Mari bangun sistem &amp; konten yang rapi.</h2>
             <p class="contact-sub" data-i18n="contact_sub">
-              Terbuka untuk posisi penuh waktu maupun kolaborasi proyek CRM Operations, Data Analysis, dan produksi konten video terotomatisasi.
+              Berdomisili di Yogyakarta / Sukoharjo dan terbuka untuk kerja remote (Indonesia / global). Fokus pada peran CRM Operations, Marketing Automation, Data Analysis, AI Content Workflow, dan PR/Comms.
             </p>
           </div>
 
           <div class="contact-actions">
-            <a href="mailto:satriohajiis@gmail.com" class="btn btn-primary">
+            <a href="mailto:satriohajiis@gmail.com" class="btn btn-ember">
               <i class="ph ph-envelope-simple" aria-hidden="true"></i>
               <span>satriohajiis@gmail.com</span>
+              <span class="btn-arrow" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
             </a>
-            <button type="button" class="btn btn-outline" id="btn-copy-email" onclick="copyEmail()">
+            <button type="button" class="btn btn-ghost-dark" id="btn-copy-email" onclick="copyEmail()">
               <i class="ph ph-copy" aria-hidden="true"></i>
               <span id="copy-email-label" data-i18n="copy_email">Salin Email</span>
             </button>
-            <a href="https://wa.me/6285601384721" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <a href="https://wa.me/6285601384721" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">
               <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
               <span>WhatsApp</span>
             </a>
-            <a href="https://linkedin.com/in/satriohajii" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <a href="https://linkedin.com/in/satriohajii" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">
               <i class="ph ph-linkedin-logo" aria-hidden="true"></i>
               <span>LinkedIn</span>
               <i class="ph ph-arrow-up-right" aria-hidden="true"></i>

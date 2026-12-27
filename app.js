@@ -5,6 +5,7 @@
 
 let lang = 'id';
 let currentEpisodeIdx = 0;
+let currentChannelFilter = 'all';
 let currentCalcMode = 'reg';
 let queueRunning = false;
 
@@ -13,22 +14,50 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 /* ---------------- BILINGUAL DICTIONARY (ZERO EM-DASHES) ---------------- */
 const copy = {
   id: {
+    nav_work: 'Karya',
+    nav_bp: 'Alur Kerja',
     nav_crm: 'Web CRM',
-    nav_reels: 'Video Reels',
+    nav_reels: 'Reels',
     nav_exp: 'Pengalaman',
     nav_contact: 'Kontak',
     cta_contact: 'Hubungi',
-    hero_headline: 'Otomasi CRM &amp; Video <em>Berbasis Data.</em>',
-    hero_subtext: 'Satriohaji Istyawan membangun aplikasi pengingat servis ribuan pelanggan sekaligus serial animasi edukasi 2D untuk operasional dealer Honda.',
-    cta_demo: 'Coba Demo CRM',
+    hero_status: 'Yogyakarta / Sukoharjo · Open to Remote',
+    hero_kicker: 'CRM Ops · 7-Agent AI · Motion Systems',
+    hero_headline: 'Otomasi CRM &amp; <em>Workflow AI</em> Yang Jalan Rapi.',
+    hero_subtext: 'Dari ide mentah sampai sistem siap pakai: aplikasi pengingat servis ribuan pelanggan, orkestrasi 7 bot SOCMAGCY (Rust + SQLite), dan produksi Reels lintas brand.',
+    cta_reels: 'Tonton Reels',
+    cta_demo: 'Lihat Alur Sistem',
     cta_cv: 'Unduh CV',
-    lens_crm_note: ' · CRM Automation & Data Ops',
-    lens_reels_note: ' · Studio ARGON Motion Reels',
-    lens_data_note: ' · Excel, SQL, Python & Audit NOS',
-    ledger_1: 'Data pelanggan divalidasi dan diproses setiap bulan via Google Sheets & Apps Script.',
-    ledger_2: 'Tingkat konversi pengingat servis berkala KPB & reguler pada segmen target.',
-    ledger_3: 'Episode animasi 2D procedural Reels seri Nadia & Oli diproduksi dengan Remotion.',
-    ledger_4: 'Kepatuhan audit operasional dan alur komunikasi sesuai standar Astra NOS.',
+    hm_1: 'Data CRM/bulan',
+    hm_2: 'SOCMAGCY AI',
+    hm_3: 'Cum Laude',
+    gpa_badge: 'Cum Laude · 3.70',
+    lens_crm_note: '12-17% konversi · 48-65% WA aktif',
+    lens_workflow_note: 'Atlas · Scout · Scribe · Veto · Forge',
+    lens_reels_note: 'Cahaya Sutoyo · Midnight Protocol',
+    lens_data_note: 'Excel, SQL, Python & QA',
+    sw_kicker: 'Selected Work · 2025-2026',
+    sw_heading: 'Sistem & Konten Pilihan',
+    sw_lead: 'Cuplikan langsung aset produksi dari VPS SOCMAGCY (Cahaya Sakti Motor Sutoyo & The Midnight Protocol) serta antarmuka Web CRM operasional AHASS 07064.',
+    sw_1_title: 'Web App CRM Reminder AHASS',
+    sw_1_desc: 'Mengganti follow-up WhatsApp manual satu per satu dengan antrean batch asinkron, scoring segmen, dan dasbor monitoring bulanan.',
+    sw_2_title: 'The Midnight Protocol: Lead Masks 1966',
+    sw_2_desc: 'Produksi investigasi arsip 16:9 plus 3 Shorts vertikal 9:16 lengkap dengan riset fakta, rekonstruksi visual, dan audit QA Veto.',
+    sw_3_title: 'Kampanye Produk H1 Honda BeAT Street',
+    sw_3_desc: 'Visual feed multi-varian (Matte Black, Glossy Grey, Matte Brown) untuk dealer resmi Honda Yogyakarta dengan komposisi studio dan copy siap tayang.',
+    sw_4_title: 'Pipeline Carousel Edukasi Harian',
+    sw_4_desc: 'Alur desain slide otomatis yang di-audit Veto (tonal range, safe-zone, dan konsistensi copy) sebelum masuk antrean tayang.',
+    sw_open_demo: 'Coba replika interaktif',
+    sw_watch_midnight: 'Putar 3 Shorts',
+    sw_watch_csm: 'Putar Reels Cahaya Sutoyo',
+    sw_open_flow: 'Lihat alur 7-agent',
+    bp_kicker: 'Workflow Architecture',
+    bp_heading: 'Dari Ide ke Alur Semi-Otomatis',
+    bp_lead: 'Scroll ke bawah atau klik tahapnya untuk melihat bagaimana kerjaan manual diubah menjadi pipeline 7 bot yang terukur, tetap melewati approval manusia sebelum tayang.',
+    bp_tab_socmagcy: 'SOCMAGCY · 7-Agent AI QA',
+    bp_tab_crm: 'AHASS CRM · Outreach & SQL',
+    bp_note: 'Ilustrasi alur & log anonim (bukan live feed VPS).',
+    crm_kicker: 'Interactive App Replica',
     crm_heading: 'Web App CRM Reminder AHASS',
     crm_lead: 'Dibangun untuk operasional PT Cahaya Sakti Chandra Motor (AHASS 07064). Menggantikan klik manual WhatsApp satu per satu dengan antarmuka modular SPA, antrean Fonnte API asinkron, dan dasbor konversi servis.',
     wb_sample_note: 'Interactive Replica (Data Dummy)',
@@ -51,32 +80,40 @@ const copy = {
     arch_2_title: 'Background Queue Worker',
     arch_2_desc: 'Memproses pengiriman massal Fonnte API lewat Time-Driven Triggers dalam batch 20 sampai 30 pesan per siklus untuk menghindari timeout 6 menit Google Apps Script.',
     arch_3_title: 'Dual-Mode Data Layer',
-    arch_3_desc: 'Abstraksi akses data untuk Google Sheets dan SQL (JDBC), menyimpan master KPB, snapshot nota servis, serta log follow-up append-only dengan proteksi sesi Auth.gs.',
-    reels_heading: 'Studio ARGON: Serial Reels Nadia & Oli',
-    reels_lead: 'Sistem produksi video vertikal 9:16 untuk edukasi otomotif Honda AHASS. Menggunakan Flat Vector 2D Procedural SVG di Remotion (React + TypeScript), lip-sync akustik otomatis, kamera 2.5D, dan validasi fakta teknis manual resmi AHM.',
-    room_tab_list: 'Daftar Episode (6)',
-    room_tab_pipe: 'Pipeline & Karakter',
-    pipe_nadia: 'Karakter utama procedural SVG dengan 7 pose paten (idle, handlebar, shocked, facepalm, thumbsUp, point, explaining) serta kedipan mata dan squash-stretch otomatis.',
-    pipe_oli: 'Mentor sains otomotif berbentuk tetesan pelumas dengan siklus gerak mengapung berbasis sinus, pointer stick kayu untuk diagram, serta ekspresi peringatan bahaya.',
-    pipe_tech: 'Render kode React/TypeScript murni beresolusi tajam dengan kamera virtual 2.5D, speaker gating lip-sync dari amplitudo audio, dan subtitle karaoke kata-per-kata.',
-    pipe_qa: 'Setiap penjelasan mekanikal (CVT, vapor lock, viscous filter, Bernoulli) diverifikasi terhadap manual servis resmi Honda (AHM) dan standar SAE sebelum render final.',
+    arch_3_desc: 'Abstraksi akses data dari Google Sheets yang sedang dimigrasikan ke Supabase SQL, menyimpan master KPB, snapshot nota servis, dan log follow-up append-only dengan Auth.gs.',
+    reels_kicker: 'SOCMAGCY · Multi-Brand Reels Output',
+    reels_heading: 'SOCMAGCY: 7-Agent Reels & Motion Showcase',
+    reels_lead: 'Seluruh Reels vertikal 9:16 ini diproduksi lewat sistem 7 bot SOCMAGCY (Rust + SQLite di Linux VPS): mulai riset tren Scout, naskah Scribe, render AlphaCut, QA anti-slop Veto, hingga persetujuan manusia di #approval-gate.',
+    room_tab_list: 'Daftar Reels',
+    room_tab_pipe: '7-Bot Agent SOCMAGCY',
+    ag_atlas: 'Kapten Utama & orchestrator lintas divisi. Menjaga scope-lock tiap brand, preflight check, dan delegasi tugas 1 mention per pesan.',
+    ag_scout: 'Riset tren berbasis data & visual intelligence. Wajib kirim 3 angle kontras (Ride the Wave, Twist, Rule-Breaker) tanpa mengarang metrik.',
+    ag_scribe: 'Penulis naskah & copywriter direct-response. Patuh sop_voice.md per klien (gaya santai AHASS vs dokumenter investigasi Midnight Protocol).',
+    ag_alphacut: 'Director video 9:16 & 16:9 berbasis Remotion Kit v2, 6-Pass Aesthetic Compositor, dan target Motion Quality Score minimal 7,5.',
+    ag_canvas: 'Desainer feed & carousel 1080×1350. Patuh brand_kit.json, safe-zone, dan circuit breaker anti-halusinasi produk otomotif.',
+    ag_veto: 'Auditor QA anti-slop 4 pilar (100 poin: Teknis, Visual/Motion, Brand/Caption, Retensi). Lulus minimal 85 sebelum masuk #approval-gate.',
+    ag_forge: 'Menjaga reliabilitas pipeline & infra: auto-heal berbasis bukti transcript, SQLite Loop-Guard anti-putar antar-bot, Silent Taste Learning per klien (taste_ledger.md), dan Strict Client Scope-Lock agar gaya Cahaya Sutoyo dan The Midnight Protocol tidak pernah tercampur.',
+    exp_kicker: 'Track Record',
     exp_heading: 'Rekam Jejak & Keahlian',
     exp_lead: 'Pilih salah satu keahlian di sisi kiri untuk menyaring pengalaman dan proyek nyata yang membuktikannya.',
     skill_filter_title: 'Saring Berdasarkan Keahlian',
     skill_filter_sub: 'Klik untuk menyorot pengalaman terkait.',
-    proof_all: 'Menampilkan seluruh pengalaman kerja, proyek data analytics, kepemimpinan organisasi, pendidikan S1 Komunikasi (IPK 3.70), dan sertifikasi resmi.',
-    proof_crm: 'Terbukti di AHASS 07064: merancang Web App CRM modular berbasis Google Apps Script, Fonnte WhatsApp API, dan segmentasi lead scoring multi-variabel.',
-    proof_data: 'Terbukti lewat validasi 3.900+ baris data bulanan, proyek data cleaning Bitlabs Academy (Excel, SQL, Python), dan pengelolaan arsip data stakeholder.',
-    proof_video: 'Terbukti lewat pipeline Remotion Studio ARGON (10+ episode Reels Nadia & Oli), 30+ konten dealer bulanan, serta produksi video di DPRD Bantul & LINES.',
-    proof_sop: 'Terbukti lewat audit kepatuhan Astra Network Operational Standard (NOS), sertifikasi Public Relations Officer BNSP, dan koordinasi 18 anggota tim.',
-    exp_1: 'Merancang dashboard pengingat servis otomatis (Google Sheets, Apps Script, Fonnte API) untuk 3.900+ pelanggan/bulan, mengelompokkan segmen pelanggan (konversi 12-17%), menjalankan audit kepatuhan Astra NOS, dan memproduksi minimal 30 konten digital bulanan beserta serial Reels.',
+    proof_all: 'Menampilkan seluruh pengalaman kerja, workflow 7-bot SOCMAGCY, proyek data analytics, kepemimpinan organisasi, pendidikan S1 Komunikasi (Cum Laude, IPK 3.70, FIBAA), dan sertifikasi resmi.',
+    proof_crm: 'Terbukti di AHASS 07064: Web App CRM modular berbasis Google Apps Script, Fonnte WhatsApp API, migrasi Supabase SQL, validitas WA 48-65%, dan segmentasi lead scoring.',
+    proof_ai: 'Terbukti lewat SOCMAGCY (7 bot Rust/SQLite/Linux VPS dengan Loop-Guard, Auto-Heal, human approval gate, & taste_ledger.md) serta pipeline video/carousel berbasis JSON dan SKILL.md.',
+    proof_data: 'Terbukti lewat validasi 3.900+ baris data bulanan, rekap CSV Meta Business Suite, proyek Bitlabs Academy (Excel, SQL, Python), dan pengelolaan arsip stakeholder.',
+    proof_video: 'Terbukti lewat pipeline 7-bot SOCMAGCY (Reels Cahaya Sutoyo & Shorts The Midnight Protocol), 30+ konten dealer bulanan, Meta Ads CTWA, serta produksi video di DPRD Bantul & LINES.',
+    proof_sop: 'Terbukti lewat audit kepatuhan Astra Network Operational Standard (NOS), sertifikasi Public Relations Officer BNSP, QA anti-slop Veto, dan koordinasi 18 anggota tim.',
+    exp_1: 'Merancang dashboard pengingat servis otomatis (Google Sheets, Apps Script, Fonnte API; sedang migrasi ke Supabase SQL) untuk 3.900+ pelanggan/bulan. Menjaga validitas nomor WA aktif 48-65% dan konversi servis 12-17% di segmen target, menjalankan audit SOP Astra NOS, mengelola copy Meta Ads CTWA, rekap CSV Meta Business Suite, serta minimal 30 konten digital bulanan.',
+    exp_socmagcy: 'Merancang sistem orkestrasi 7 bot (Atlas, Scout, Scribe, AlphaCut, Canvas, Veto, Forge) untuk produksi Reels, Shorts, dan carousel lintas brand lengkap dengan Loop-Guard SQLite, Auto-Heal, taste_ledger.md terpisah per klien, dan human approval gate di #approval-gate.',
     exp_2: 'Membersihkan dan menganalisis dataset menggunakan MS Excel, SQL dasar, dan Python dasar untuk mengenali tren perilaku serta menyusun visualisasi rekomendasi keputusan berbasis data.',
     exp_3: 'Merapikan database dokumentasi dan arsip kegiatan pemangku kepentingan di Google Sheets serta memproduksi 12 video dan 5 berita digital untuk diseminasi publik resmi.',
     exp_4: 'Mengoordinasikan 18 anggota tim dokumentasi dengan 95% output konten tepat waktu dan mengelola strategi konten digital untuk 3 kampanye utama (engagement naik hingga 15%).',
     edu_head: 'S1 Ilmu Komunikasi (Public Relations) & Sertifikasi',
-    exp_5: 'Tersertifikasi Public Relations Officer (BNSP 2024), Business Data Analytics (Bitlabs Academy 2024), dan Business Development Bootcamp (Rocket Digital Academy 2025).',
+    exp_5: 'Lulus Dengan Pujian (152 SKS, terakreditasi internasional FIBAA). Tersertifikasi Public Relations Officer (BNSP 2024), Business Data Analytics (Bitlabs Academy 2024), dan Business Development Bootcamp (Rocket Digital Academy 2025).',
+    contact_kicker: 'Get In Touch',
     contact_heading: 'Mari bangun sistem & konten yang rapi.',
-    contact_sub: 'Terbuka untuk posisi penuh waktu maupun kolaborasi proyek CRM Operations, Data Analysis, dan produksi konten video terotomatisasi.',
+    contact_sub: 'Berdomisili di Yogyakarta / Sukoharjo dan terbuka untuk kerja remote (Indonesia / global). Fokus pada peran CRM Operations, Marketing Automation, Data Analysis, AI Content Workflow, dan PR/Comms.',
     copy_email: 'Salin Email',
     back_top: 'Kembali ke atas',
     play: 'Putar',
@@ -85,22 +122,50 @@ const copy = {
     select_ep: 'Pilih'
   },
   en: {
+    nav_work: 'Work',
+    nav_bp: 'Workflows',
     nav_crm: 'CRM App',
-    nav_reels: 'Video Reels',
+    nav_reels: 'Reels',
     nav_exp: 'Experience',
     nav_contact: 'Contact',
     cta_contact: 'Contact',
-    hero_headline: 'CRM Automation &amp; <em>Data-Backed</em> Video.',
-    hero_subtext: 'Satriohaji Istyawan builds high-volume service reminder web apps and procedural 2D motion graphic Reels for Honda dealer operations.',
-    cta_demo: 'Try CRM Demo',
+    hero_status: 'Yogyakarta / Sukoharjo · Open to Remote',
+    hero_kicker: 'CRM Ops · 7-Agent AI · Motion Systems',
+    hero_headline: 'CRM Automation &amp; <em>AI Workflows</em> Built To Ship.',
+    hero_subtext: 'From raw idea to working system: high-volume service reminder apps, a 7-bot SOCMAGCY orchestrator (Rust + SQLite), and multi-brand vertical Reels.',
+    cta_reels: 'Watch Reels',
+    cta_demo: 'Explore Workflows',
     cta_cv: 'Download CV',
-    lens_crm_note: ' · CRM Automation & Data Ops',
-    lens_reels_note: ' · Studio ARGON Motion Reels',
-    lens_data_note: ' · Excel, SQL, Python & NOS Audit',
-    ledger_1: 'Customer records validated and processed monthly via Google Sheets & Apps Script.',
-    ledger_2: 'Periodic service reminder conversion rate across targeted KPB & regular segments.',
-    ledger_3: 'Procedural 2D animated Reels episodes (Nadia & Oli) rendered with Remotion.',
-    ledger_4: 'Operational audit and communication compliance under Astra NOS standards.',
+    hm_1: 'CRM Records/mo',
+    hm_2: 'SOCMAGCY AI',
+    hm_3: 'Cum Laude',
+    gpa_badge: 'Cum Laude · 3.70',
+    lens_crm_note: '12-17% conversion · 48-65% active WA',
+    lens_workflow_note: 'Atlas · Scout · Scribe · Veto · Forge',
+    lens_reels_note: 'Cahaya Sutoyo · Midnight Protocol',
+    lens_data_note: 'Excel, SQL, Python & QA',
+    sw_kicker: 'Selected Work · 2025-2026',
+    sw_heading: 'Selected Systems & Reels',
+    sw_lead: 'Real production assets pulled directly from the SOCMAGCY VPS (Cahaya Sakti Motor Sutoyo & The Midnight Protocol) alongside the AHASS 07064 CRM app replica.',
+    sw_1_title: 'AHASS CRM Reminder Web App',
+    sw_1_desc: 'Replaced one-by-one manual WhatsApp follow-ups with async batch queues, segment scoring, and monthly monitoring dashboards.',
+    sw_2_title: 'The Midnight Protocol: Lead Masks 1966',
+    sw_2_desc: 'Archival documentary 16:9 plus 3 vertical 9:16 Shorts backed by factual research, visual reconstruction, and Veto QA audits.',
+    sw_3_title: 'Honda BeAT Street H1 Product Campaign',
+    sw_3_desc: 'Multi-variant feed design (Matte Black, Glossy Grey, Matte Brown) for an official Honda dealer in Yogyakarta with studio lighting and publish-ready copy.',
+    sw_4_title: 'Daily Educational Carousel Pipeline',
+    sw_4_desc: 'Structured slide production audited by Veto (tonal range, safe-zones, and copy checks) before entering the publish queue.',
+    sw_open_demo: 'Open interactive replica',
+    sw_watch_midnight: 'Play 3 Shorts',
+    sw_watch_csm: 'Play Cahaya Sutoyo Reels',
+    sw_open_flow: 'View 7-agent flow',
+    bp_kicker: 'Workflow Architecture',
+    bp_heading: 'From Idea to Semi-Automated Workflow',
+    bp_lead: 'Scroll down or click any stage to see how repetitive manual work becomes a measurable 7-bot pipeline with human approval before publish.',
+    bp_tab_socmagcy: 'SOCMAGCY · 7-Agent AI QA',
+    bp_tab_crm: 'AHASS CRM · Outreach & SQL',
+    bp_note: 'Illustrative diagram & anonymized log (not a live VPS feed).',
+    crm_kicker: 'Interactive App Replica',
     crm_heading: 'AHASS CRM Reminder Web App',
     crm_lead: 'Built for PT Cahaya Sakti Chandra Motor (AHASS 07064). Replaced manual one-by-one WhatsApp clicking with a modular SPA interface, async Fonnte API batching, and service conversion tracking.',
     wb_sample_note: 'Interactive Replica (Sample Data)',
@@ -123,32 +188,40 @@ const copy = {
     arch_2_title: 'Background Queue Worker',
     arch_2_desc: 'Processes bulk Fonnte API deliveries using Time-Driven Triggers in batches of 20 to 30 messages per cycle to stay safely under Google Apps Script 6-minute limits.',
     arch_3_title: 'Dual-Mode Data Layer',
-    arch_3_desc: 'Database abstraction bridging Google Sheets and SQL (JDBC), storing KPB masters, service invoice snapshots, and append-only follow-up logs with Auth.gs role control.',
-    reels_heading: 'Studio ARGON: Nadia & Oli Reels',
-    reels_lead: 'A 9:16 vertical video pipeline for Honda AHASS automotive education. Powered by pure Procedural 2D Vector SVG in Remotion (React + TypeScript), acoustic lip-sync, 2.5D virtual camera, and AHM technical fact-checking.',
-    room_tab_list: 'Episode Index (6)',
-    room_tab_pipe: 'Pipeline & Cast',
-    pipe_nadia: 'Lead procedural SVG character with 7 patented poses (idle, handlebar, shocked, facepalm, thumbsUp, point, explaining) plus automated eye blinking and audio-reactive squash-stretch.',
-    pipe_oli: 'Automotive science oil-droplet mascot featuring sinusoidal floating motion, animated wooden pointer stick for diagrams, and hazard alert expressions.',
-    pipe_tech: 'Pure React/TypeScript vector rendering at crisp resolution with 2.5D virtual camera drift, amplitude-gated acoustic lip-sync, and word-by-word kinetic karaoke subtitles.',
-    pipe_qa: 'Every mechanical claim (CVT, vapor lock, viscous filter, Bernoulli airflow) is verified against official Honda (AHM) service manuals and SAE engineering standards.',
+    arch_3_desc: 'Data layer currently migrating from Google Sheets to Supabase SQL, storing KPB masters, service invoice snapshots, and append-only follow-up logs with Auth.gs role control.',
+    reels_kicker: 'SOCMAGCY · Multi-Brand Reels Output',
+    reels_heading: 'SOCMAGCY: 7-Agent Reels & Motion Showcase',
+    reels_lead: 'Every 9:16 vertical Reel here ran through the 7-bot SOCMAGCY system (Rust + SQLite on Linux VPS): Scout trend research, Scribe scripting, AlphaCut rendering, Veto anti-slop QA, and human sign-off in #approval-gate.',
+    room_tab_list: 'Reels List',
+    room_tab_pipe: '7-Bot SOCMAGCY Roster',
+    ag_atlas: 'Lead planner & cross-division orchestrator. Enforces brand scope-lock, preflight checks, and single-mention task routing.',
+    ag_scout: 'Data-driven trend & visual intelligence researcher. Delivers 3 contrasting angles (Ride the Wave, Twist, Rule-Breaker) with zero invented metrics.',
+    ag_scribe: 'Scriptwriter & direct-response copywriter following per-client sop_voice.md (casual AHASS tone vs investigative Midnight Protocol).',
+    ag_alphacut: '9:16 & 16:9 video director running Remotion Kit v2, 6-Pass Aesthetic Compositing, and a 7.5+ Motion Quality Score bar.',
+    ag_canvas: 'Feed & 1080×1350 carousel designer enforcing brand_kit.json, safe-zones, and product-accuracy circuit breakers.',
+    ag_veto: '4-pillar anti-slop QA auditor (100 pts: Tech, Visual/Motion, Brand/Caption, Retention). Must score 85+ before #approval-gate.',
+    ag_forge: 'Pipeline reliability & infra owner: transcript-backed auto-heal, SQLite Loop-Guard against bot loops, per-client taste_ledger.md learning, and strict scope isolation between Cahaya Sutoyo and The Midnight Protocol.',
+    exp_kicker: 'Track Record',
     exp_heading: 'Experience & Capabilities',
     exp_lead: 'Select any capability on the left to highlight the real roles and projects behind it.',
     skill_filter_title: 'Filter by Capability',
     skill_filter_sub: 'Click to highlight matching experience.',
-    proof_all: 'Showing all work experience, data analytics projects, leadership roles, Communication degree (GPA 3.70), and professional certifications.',
-    proof_crm: 'Proven at AHASS 07064: built a modular Google Apps Script CRM web app integrated with Fonnte WhatsApp API and multi-variable lead scoring.',
-    proof_data: 'Proven through 3,900+ monthly customer records, Bitlabs Academy data cleaning projects (Excel, SQL, Python), and stakeholder archive organization.',
-    proof_video: 'Proven via Studio ARGON Remotion pipeline (10+ Nadia & Oli Reels episodes), 30+ monthly dealer posts, plus video production at DPRD Bantul & LINES.',
-    proof_sop: 'Proven via Astra Network Operational Standard (NOS) compliance audits, BNSP Public Relations Officer certification, and leading an 18-member team.',
-    exp_1: 'Built automated service reminder dashboards (Google Sheets, Apps Script, Fonnte API) for 3,900+ monthly customers, segmented databases (12-17% conversion), executed Astra NOS audits, and produced 30+ monthly posts plus animated Reels.',
+    proof_all: 'Showing all work experience, 7-bot SOCMAGCY workflow, data analytics projects, leadership roles, Communication degree (Cum Laude, GPA 3.70, FIBAA), and certifications.',
+    proof_crm: 'Proven at AHASS 07064: modular Google Apps Script CRM web app, Fonnte WhatsApp API, ongoing Supabase SQL migration, 48-65% WA validity, and multi-variable lead scoring.',
+    proof_ai: 'Proven via SOCMAGCY (7 bots on Rust/SQLite/Linux VPS with Loop-Guard, Auto-Heal, human approval gates, and taste_ledger.md) plus JSON/SKILL.md content pipelines.',
+    proof_data: 'Proven through 3,900+ monthly customer records, Meta Business Suite CSV recaps, Bitlabs Academy projects (Excel, SQL, Python), and stakeholder archive organization.',
+    proof_video: 'Proven via the 7-bot SOCMAGCY pipeline (Cahaya Sutoyo Reels & The Midnight Protocol Shorts), 30+ monthly dealer posts, Meta Ads CTWA, plus video production at DPRD Bantul & LINES.',
+    proof_sop: 'Proven via Astra Network Operational Standard (NOS) compliance audits, BNSP Public Relations Officer certification, Veto anti-slop QA, and leading an 18-member team.',
+    exp_1: 'Built automated service reminder dashboards (Google Sheets, Apps Script, Fonnte API; migrating to Supabase SQL) for 3,900+ monthly customers. Sustained 48-65% active WA validity and 12-17% service conversion, audited Astra NOS SOPs, and managed Meta Ads CTWA copy, Meta Business Suite CSV recaps, plus 30+ monthly posts.',
+    exp_socmagcy: 'Engineered a 7-bot orchestration system (Atlas, Scout, Scribe, AlphaCut, Canvas, Veto, Forge) producing multi-brand Reels, Shorts, and carousels with SQLite Loop-Guard, Auto-Heal, isolated taste_ledger.md memory, and human approval gates.',
     exp_2: 'Cleaned and analyzed datasets using MS Excel, basic SQL, and basic Python to spot behavioral trends and build clear data-backed visualizations.',
     exp_3: 'Organized stakeholder documentation archives in Google Sheets and produced 12 videos plus 5 digital news articles for official public information channels.',
     exp_4: 'Coordinated an 18-member documentation team maintaining 95% on-time content delivery and ran digital strategies across 3 main campaigns (up to 15% engagement lift).',
     edu_head: 'B.A. in Communication Science (PR) & Certifications',
-    exp_5: 'Certified Public Relations Officer (BNSP 2024), Business Data Analytics (Bitlabs Academy 2024), and Business Development Bootcamp (Rocket Digital Academy 2025).',
+    exp_5: 'Graduated Cum Laude (152 credits, FIBAA internationally accredited). Certified Public Relations Officer (BNSP 2024), Business Data Analytics (Bitlabs Academy 2024), and Business Development Bootcamp (Rocket Digital Academy 2025).',
+    contact_kicker: 'Get In Touch',
     contact_heading: 'Let us build clear systems and content.',
-    contact_sub: 'Open to full-time roles and project collaborations in CRM Operations, Data Analysis, and automated video content production.',
+    contact_sub: 'Based in Yogyakarta / Sukoharjo and open to remote roles (Indonesia / global). Focused on CRM Operations, Marketing Automation, Data Analysis, AI Content Workflows, and PR/Comms.',
     copy_email: 'Copy Email',
     back_top: 'Back to top',
     play: 'Play',
@@ -181,9 +254,15 @@ function setLang(nextLang) {
 
   const activeSkill = document.querySelector('.skill-pill.active')?.dataset.skill || 'all';
   filterSkill(activeSkill);
+  renderBpBlueprint();
   renderEpisodes();
   updateActiveEpisodeMeta();
   syncPlayButtonUI();
+  const mqBand = document.getElementById('marquee-band');
+  const mqLabel = document.getElementById('marquee-label');
+  if (mqBand && mqLabel) {
+    mqLabel.textContent = mqBand.classList.contains('is-paused') ? copy[lang].play : copy[lang].pause;
+  }
 }
 
 /* ---------------- HERO PORTRAIT POINTER PHYSICS & LENS ---------------- */
@@ -221,17 +300,20 @@ function selectLens(mode) {
 
   const noteMap = {
     crm: 'lens_crm_note',
+    workflow: 'lens_workflow_note',
     reels: 'lens_reels_note',
     data: 'lens_data_note'
   };
   const captionEl = document.getElementById('lens-caption');
-  captionEl.setAttribute('data-i18n', noteMap[mode]);
-  captionEl.textContent = copy[lang][noteMap[mode]];
+  captionEl.setAttribute('data-i18n', noteMap[mode] || 'lens_crm_note');
+  captionEl.textContent = copy[lang][noteMap[mode] || 'lens_crm_note'];
 
   if (mode === 'crm') {
     document.getElementById('crm-workbench').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+  } else if (mode === 'workflow') {
+    document.getElementById('workflow-blueprint').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
   } else if (mode === 'reels') {
-    document.getElementById('argon-reels').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+    document.getElementById('socmagcy-reels').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
   } else if (mode === 'data') {
     document.getElementById('experience').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
     filterSkill('data');
@@ -913,7 +995,7 @@ const initialRecords = [
   { id: 3, nama: 'Dimas Pratama', nopol: 'AB 6054 MN', motor: 'PCX 160 CBS', kpb: 'ASS3', seg: 'PROSPECT', due: '19 Nov 2026 (H+2)', late: true, done: false, checked: true },
   { id: 4, nama: 'Siti Aminah', nopol: 'AB 3310 QR', motor: 'BeAT Street', kpb: 'ASS1', seg: 'REGULAR', due: '26 Nov 2026', late: false, done: false, checked: false },
   { id: 5, nama: 'Hendra Wijaya', nopol: 'AB 5519 ST', motor: 'Stylo 160 ABS', kpb: 'ASS4', seg: 'PROSPECT', due: '20 Nov 2026', late: false, done: true, checked: false },
-  { id: 6, nama: 'Nadia Kusuma', nopol: 'AB 7720 UV', motor: 'ADV 160 CBS', kpb: 'ASS2', seg: 'HOT PROSPECT', due: '20 Nov 2026', late: false, done: true, checked: false }
+  { id: 6, nama: 'Nila Kusuma', nopol: 'AB 7720 UV', motor: 'ADV 160 CBS', kpb: 'ASS2', seg: 'HOT PROSPECT', due: '20 Nov 2026', late: false, done: true, checked: false }
 ];
 
 const initialRegRecords = [
@@ -1205,57 +1287,74 @@ function copyComposerPreview() {
   }).catch(() => {});
 }
 
-/* ---------------- STUDIO ARGON INTERACTIVE SCREENING ROOM ---------------- */
+/* ---------------- SOCMAGCY 7-AGENT MULTI-BRAND REELS ROOM ---------------- */
 const episodes = [
   {
-    id: 'fisika-rem',
-    title_id: 'Fisika Rem Saat Nikung (v3 3D Annotated)',
-    title_en: 'Braking Physics While Cornering (v3 3D Annotated)',
-    desc_id: 'Mengurai gaya sentrifugal, traction circle ban, dan mengapa menekan rem depan secara mendadak membuat motor berdiri tegak saat menikung.',
-    desc_en: 'Breaking down centrifugal force, tire traction circles, and why grabbing the front brake mid-corner forces the scooter upright.',
-    tags: ['Remotion 2.5D', '3D Annotated Vector', 'Acoustic Lip-Sync', 'Karaoke Subtitle']
+    id: 'csm-ban-tubeless',
+    channel: 'csm',
+    channelLabel: 'Cahaya Sutoyo',
+    title_id: '3 Biang Kerok Ban Tubeless Kempes Pelan',
+    title_en: '3 Hidden Causes of Slow Tubeless Tire Leaks',
+    desc_id: 'Bedah praktis karet pentil getas, oksidasi bibir velg, dan rembes halus tambalan lama lengkap dengan trik cek air sabun sebelum asal ganti ban.',
+    desc_en: 'Practical breakdown of cracked valve stems, rim bead oxidation, and pinhole patch leaks with the quick soapy-water check before replacing tires.',
+    tags: ['Cahaya Sutoyo', 'SOCMAGCY 7-Bot', 'AlphaCut Remotion', 'Veto QA Passed']
   },
   {
-    id: 'cvt-gredek',
-    title_id: 'Kenapa Motor Matic Gredek di Tarikan Awal?',
-    title_en: 'Why Scooters Shudder on Initial Acceleration',
-    desc_id: 'Visualisasi penumpukan debu kampas ganda di dalam mangkok kopling CVT serta bagaimana servis berkala mengembalikan akselerasi halus.',
-    desc_en: 'Visualizing clutch shoe dust accumulation inside the CVT bell housing and how routine service restores smooth takeoff.',
-    tags: ['Procedural SVG Rig', 'CVT Cutaway', 'Voice Synthesis', 'AHM Fact-Check']
+    id: 'csm-pulang-liburan',
+    channel: 'csm',
+    channelLabel: 'Cahaya Sutoyo',
+    title_id: 'POV Pulang Liburan Motor Penuh Lumpur',
+    title_en: 'Post-Trip Muddy Scooter: 3 Owner Reactions',
+    desc_id: 'Format POV ringan membandingkan reaksi didiemin dulu, semprot air kencang ke seal/kelistrikan, vs bilas wajar lalu cek motor di AHASS Sutoyo.',
+    desc_en: 'Relatable POV comparing leaving dried mud on brake gaps, blasting seals with high-pressure water, vs safe rinsing and routine AHASS inspection.',
+    tags: ['Cahaya Sutoyo', 'POV Retention', 'Scribe Copy', 'AHASS 07064']
   },
   {
-    id: 'vapor-lock',
-    title_id: 'Matic Los di Turunan & Bahaya Vapor Lock',
-    title_en: 'Downhill Brake Fade & Vapor Lock Physics',
-    desc_id: 'Menjelaskan titik didih minyak rem DOT 4, terbentuknya gelembung uap saat rem ditahan terus, dan teknik pengereman aman di turunan panjang.',
-    desc_en: 'Explaining DOT 4 brake fluid boiling limits, vapor bubble compression during constant braking, and safe downhill scooter techniques.',
-    tags: ['Fluid Physics Visual', 'Alive Character Rig', 'Multi-Layer Foley', '9:16 Safe Zone']
+    id: 'csm-top3-nataru',
+    channel: 'csm',
+    channelLabel: 'Cahaya Sutoyo',
+    title_id: 'Top 3 Skutik 160cc Buat Rute Nataru',
+    title_en: 'Top 3 Honda 160cc Scooters for Holiday Routes',
+    desc_id: 'Perbandingan spek resmi Stylo 160 (kota), PCX 160 RoadSync (touring santai), dan ADV 160 RoadSync (jalur bukit) sesuai bobot, jok, tangki, dan bagasi.',
+    desc_en: 'Official spec comparison across Stylo 160 (city), PCX 160 RoadSync (relaxed touring), and ADV 160 RoadSync (hill routes) by weight, seat height, tank, and storage.',
+    tags: ['Cahaya Sutoyo', 'H1 Product Reel', 'Official AHM Spec', 'brand_kit.json']
   },
   {
-    id: 'angin-truk',
-    title_id: 'Fisika Angin Truk (Bernoulli) & Blind Spot',
-    title_en: 'Truck Slipstream (Bernoulli) & Blind Spot Zones',
-    desc_id: 'Edukasi efek hisapan udara bertekanan rendah di sisi kendaraan besar berdasarkan Hukum Bernoulli serta pemetaan zona blind spot.',
-    desc_en: 'Educating riders on low-pressure airflow suction beside heavy trucks (Bernoulli principle) and mapping critical blind spots.',
-    tags: ['Airflow Vectors', 'Whip-Pan Motion', 'Kinetic Subtitle', 'Safety Education']
+    id: 'midnight-short1-nota',
+    channel: 'midnight',
+    channelLabel: 'The Midnight Protocol',
+    title_id: 'Lead Masks 1966 · Short 1: Nota Terakhir',
+    title_en: 'Lead Masks 1966 · Short 1: The Final Note',
+    desc_id: '20 Agustus 1966, Brasil: dua teknisi ditemukan tanpa luka dengan secarik catatan "18:30 menelan kapsul" dan topeng timah di puncak bukit Morro do Vintém.',
+    desc_en: 'August 20, 1966, Brazil: two technicians found without injuries alongside handmade lead masks and a note reading "18:30 swallow capsules."',
+    tags: ['The Midnight Protocol', 'Remotion V6', 'Investigative Short', '-14.5 LUFS']
   },
   {
-    id: 'filter-viscous',
-    title_id: 'Mitos Semprot Filter Udara Viscous Honda',
-    title_en: 'Myth Busting: Blowing Honda Viscous Air Filters',
-    desc_id: 'Alasan ilmiah mengapa filter udara viscous element tidak boleh disemprot angin kompresor karena merusak lapisan minyak penangkap debu mikro.',
-    desc_en: 'Why viscous-element air filters must never be blasted with compressed air, which strips the oil coating designed to trap fine dust.',
-    tags: ['Macro Vector Diagram', 'Zero Hallucination', 'Nadia & Oli Cast', 'AHM Standard']
+    id: 'midnight-short2-topeng',
+    channel: 'midnight',
+    channelLabel: 'The Midnight Protocol',
+    title_id: 'Lead Masks 1966 · Short 2: Topeng Timah',
+    title_en: 'Lead Masks 1966 · Short 2: Why Lead Masks?',
+    desc_id: 'Mengapa dua teknisi elektronik berpengalaman memotong pelat logam menjadi topeng mata sebelum mendaki di tengah gerimis? Rekonstruksi berdasarkan arsip kasus.',
+    desc_en: 'Why did two experienced electronics technicians cut metal sheets into eye masks before hiking into the rain? Archive-backed visual reconstruction.',
+    tags: ['The Midnight Protocol', 'Archival Reconstruction', 'Scope-Locked Tone', '9:16 Vertical']
   },
   {
-    id: 'oli-berkurang',
-    title_id: 'Kenapa Oli Matic Berkurang Tanpa Asap Putih?',
-    title_en: 'Why Scooter Engine Oil Drops Without White Smoke',
-    desc_id: 'Membedah penguapan termal normal (evaporation loss), panas mesin di kemacetan, dan pentingnya pemeriksaan dipstick secara berkala.',
-    desc_en: 'Explaining normal thermal evaporation loss, urban stop-and-go heat load, and why routine dipstick inspections protect engine components.',
-    tags: ['Thermal Graphics', 'Auto Eye Blink', 'Remotion Pipeline', 'Audio Gating']
+    id: 'midnight-short3-bar',
+    channel: 'midnight',
+    channelLabel: 'The Midnight Protocol',
+    title_id: 'Lead Masks 1966 · Short 3: Saksi di Bar',
+    title_en: 'Lead Masks 1966 · Short 3: The Bar Witness',
+    desc_id: 'Kesaksian pelayan bar dua jam sebelum kejadian: membeli air mineral, dua jas hujan, dan sikap gelisah terus melihat jam tangan seolah mengejar jadwal.',
+    desc_en: 'Two hours before discovery, a bartender saw them buy mineral water and raincoats while anxiously checking the watch as if racing a schedule.',
+    tags: ['The Midnight Protocol', 'Documentary Pacing', 'Human Approval Gate', 'Veto QA']
   }
 ];
+
+function getVisibleEpisodes() {
+  if (currentChannelFilter === 'all') return episodes.map((ep, idx) => ({ ep, idx }));
+  return episodes.map((ep, idx) => ({ ep, idx })).filter(({ ep }) => ep.channel === currentChannelFilter);
+}
 
 const stageVideo = document.getElementById('stage-video');
 const stageScrubber = document.getElementById('stage-scrubber');
@@ -1272,6 +1371,11 @@ function formatSec(s) {
 
 function updateActiveEpisodeMeta() {
   const ep = episodes[currentEpisodeIdx];
+  const chEl = document.getElementById('active-ep-channel');
+  if (chEl) {
+    chEl.textContent = ep.channelLabel;
+    chEl.classList.toggle('midnight', ep.channel === 'midnight');
+  }
   document.getElementById('active-ep-title').textContent = lang === 'en' ? ep.title_en : ep.title_id;
   document.getElementById('active-ep-desc').textContent = lang === 'en' ? ep.desc_en : ep.desc_id;
   document.getElementById('active-ep-tags').innerHTML = ep.tags.map((t) => `<span class="stack-chip">${t}</span>`).join('');
@@ -1279,16 +1383,21 @@ function updateActiveEpisodeMeta() {
 
 function renderEpisodes() {
   const list = document.getElementById('room-panel-list');
-  list.innerHTML = episodes.map((ep, idx) => {
+  const visible = getVisibleEpisodes();
+  const listLabel = document.getElementById('room-list-label');
+  if (listLabel) listLabel.textContent = `${copy[lang].room_tab_list} (${visible.length})`;
+
+  list.innerHTML = visible.map(({ ep, idx }) => {
     const active = idx === currentEpisodeIdx;
     const title = lang === 'en' ? ep.title_en : ep.title_id;
     const desc = lang === 'en' ? ep.desc_en : ep.desc_id;
     return `
       <button type="button" class="episode-row ${active ? 'active' : ''}" onclick="loadEpisode(${idx}, true)">
         <span class="ep-thumb">
-          <img src="assets/posters/${ep.id}.jpg" alt="${title}" loading="lazy" />
+          <img src="assets/posters/${ep.id}.jpg" alt="${title}" loading="lazy" width="60" height="106" />
         </span>
         <span class="ep-info">
+          <span class="ep-channel-chip ${ep.channel === 'midnight' ? 'midnight' : ''}">${ep.channelLabel}</span>
           <h4>${title}</h4>
           <p>${desc}</p>
         </span>
@@ -1301,12 +1410,29 @@ function renderEpisodes() {
   }).join('');
 }
 
+function filterReelChannel(channel) {
+  currentChannelFilter = channel;
+  ['all', 'csm', 'midnight'].forEach((ch) => {
+    const btn = document.getElementById(`ch-btn-${ch}`);
+    if (btn) btn.classList.toggle('active', ch === channel);
+  });
+  const visible = getVisibleEpisodes();
+  if (visible.length && !visible.some((v) => v.idx === currentEpisodeIdx)) {
+    loadEpisode(visible[0].idx, false);
+  } else {
+    renderEpisodes();
+  }
+  switchRoomTab('list');
+}
+
 function loadEpisode(idx, autoplay) {
   currentEpisodeIdx = (idx + episodes.length) % episodes.length;
   const ep = episodes[currentEpisodeIdx];
   stageVideo.pause();
   stageVideo.src = `assets/videos/${ep.id}.mp4`;
   stageVideo.poster = `assets/posters/${ep.id}.jpg`;
+  delete stageVideo.dataset.poster;
+  delete stageVideo.dataset.src;
   stageVideo.playbackRate = speeds[speedIdx];
   stageVideo.load();
   stageScrubber.value = 0;
@@ -1320,7 +1446,22 @@ function loadEpisode(idx, autoplay) {
 }
 
 function stepEpisode(delta) {
-  loadEpisode(currentEpisodeIdx + delta, true);
+  const visible = getVisibleEpisodes();
+  if (!visible.length) return;
+  const pos = visible.findIndex((v) => v.idx === currentEpisodeIdx);
+  const nextPos = (pos + delta + visible.length) % visible.length;
+  loadEpisode(visible[nextPos].idx, true);
+}
+
+/* Marquee Pause/Play Toggle (WCAG 2.2.2 — no aria-pressed since label toggles) */
+function toggleMarquee() {
+  const band = document.getElementById('marquee-band');
+  const icon = document.getElementById('marquee-icon');
+  const label = document.getElementById('marquee-label');
+  if (!band) return;
+  const paused = band.classList.toggle('is-paused');
+  if (icon) icon.className = paused ? 'ph ph-play' : 'ph ph-pause';
+  if (label) label.textContent = paused ? copy[lang].play : copy[lang].pause;
 }
 
 function togglePlayStage() {
@@ -1415,10 +1556,12 @@ function copyEmail() {
   }).catch(() => {});
 }
 
-/* ---------------- INTERSECTION OBSERVER (REVEALS & ACTIVE NAV) ---------------- */
+/* ---------------- INTERSECTION OBSERVER (MWG FALLBACKS + ACTIVE NAV) ---------------- */
 (function initObservers() {
+  const supportsViewTimeline = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
   const reveals = Array.from(document.querySelectorAll('.reveal'));
-  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+
+  if (!supportsViewTimeline && !prefersReducedMotion && 'IntersectionObserver' in window) {
     const revObs = new IntersectionObserver((entries, obs) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -1431,7 +1574,6 @@ function copyEmail() {
 
     reveals.forEach((el) => {
       const rect = el.getBoundingClientRect();
-      // Only prep subtle entrance for sections strictly below fold when no hash target is open
       if (!window.location.hash && rect.top > window.innerHeight * 0.95) {
         el.classList.add('pre-reveal');
         revObs.observe(el);
@@ -1440,7 +1582,6 @@ function copyEmail() {
       }
     });
 
-    // Guarantee visibility immediately on hash navigation
     window.addEventListener('hashchange', () => {
       reveals.forEach((el) => {
         el.classList.remove('pre-reveal');
@@ -1449,6 +1590,32 @@ function copyEmail() {
     });
   } else {
     reveals.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // MWG Lazy-load media fallback when HTMLMediaElement.prototype.loading is absent
+  if (!Object.hasOwn(HTMLMediaElement.prototype, 'loading') && 'IntersectionObserver' in window) {
+    const lazyMedia = document.querySelectorAll('video[loading="lazy"], audio[loading="lazy"][controls]');
+    const mediaObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const m = entry.target;
+        if (m.dataset.poster) { m.poster = m.dataset.poster; delete m.dataset.poster; }
+        if (m.dataset.src) { m.src = m.dataset.src; delete m.dataset.src; }
+        if (m.dataset.preload) { m.preload = m.dataset.preload; delete m.dataset.preload; }
+        m.load();
+        obs.unobserve(m);
+      });
+    }, { rootMargin: '240px 0px' });
+
+    lazyMedia.forEach((m) => {
+      if (m.hasAttribute('poster')) { m.dataset.poster = m.getAttribute('poster'); m.removeAttribute('poster'); }
+      if (m.hasAttribute('src')) { m.dataset.src = m.getAttribute('src'); m.removeAttribute('src'); }
+      if (m.hasAttribute('preload') && m.getAttribute('preload') !== 'none') {
+        m.dataset.preload = m.getAttribute('preload');
+      }
+      m.preload = 'none';
+      mediaObs.observe(m);
+    });
   }
 
   // Active nav link highlight without scroll event listeners
@@ -1468,7 +1635,361 @@ function copyEmail() {
   }
 })();
 
+/* ---------------- SCROLL-DRIVEN BUSINESS PROCESS BLUEPRINT ---------------- */
+let bpActivePipeline = 'socmagcy';
+let bpActiveStep = 0;
+let bpObserver = null;
+
+const BP_PIPELINES = {
+  socmagcy: {
+    badge: {
+      id: 'SOCMAGCY · 7 Bots · Rust + SQLite',
+      en: 'SOCMAGCY · 7 Bots · Rust + SQLite'
+    },
+    nodeLabels: {
+      id: ['Riset', 'Konteks', 'Produksi', 'Gate QA', 'Arsip'],
+      en: ['Scout', 'Scope', 'Build', 'Veto QA', 'Archive']
+    },
+    steps: {
+      id: [
+        {
+          num: '01', tag: 'Scout + Atlas', tagType: '',
+          title: 'Riset Tren & Brief Terstruktur',
+          desc: '<code>Scout</code> menarik data tren nyata & visual DNA lalu mengirim 3 angle kontras (Ride the Wave, Twist, Rule-Breaker). <code>Atlas</code> merangkumnya ke Content Plan.',
+          summary: 'Tidak ada ide brosur generik atau metrik karangan: jika data belum tersedia, sistem berhenti dengan status WAIT_OWNER dan meminta data riil.',
+          io: ['Sinyal tren & referensi', 'Scout + Atlas Content Plan', 'Brief masuk antrean'],
+          chips: ['Atlas', 'Scout', '3 Contrast Angles'],
+          log: 'bot=scout -> channel=#riset-trend\nangles=["ride_wave", "out_of_box", "rule_breaker"]\nhand_off=@Atlas  no_hallucination=ENFORCED'
+        },
+        {
+          num: '02', tag: 'Scope-Lock', tagType: '',
+          title: 'Konteks Klien & Naskah Scribe',
+          desc: 'Aturan brand dikunci ketat via <code>brand_kit.json</code>, <code>sop_voice.md</code>, dan <code>taste_ledger.md</code> per klien sebelum <code>Scribe</code> menulis naskah & caption.',
+          summary: 'Strict Client Scope-Lock memastikan gaya santai AHASS Cahaya Sutoyo tidak pernah bocor ke nada investigasi dokumenter The Midnight Protocol.',
+          io: ['brand_kit + taste_ledger', 'Scribe script & caption', 'Preflight pass'],
+          chips: ['Scribe', 'Scope-Lock', 'taste_ledger.md'],
+          log: 'scope_lock=CLIENT_ISOLATED\nloaded=["sop_voice.md", "brand_kit.json"]\nscribe_output=["hook", "script", "caption.txt"]'
+        },
+        {
+          num: '03', tag: 'Production', tagType: 'live',
+          title: 'Produksi AlphaCut & Canvas + Forge',
+          desc: '<code>AlphaCut</code> merender Reels 9:16 & Shorts (Remotion Kit v2, 6-Pass Compositor). <code>Canvas</code> mendesain carousel 1080×1350. <code>Forge</code> menjaga auto-heal & Loop-Guard.',
+          summary: 'State tiap giliran bot direkam di SQLite socmagcy.db sehingga proses aman dari infinite loop antar-bot dan mudah dipulihkan jika render berat perlu dilanjut.',
+          io: ['Naskah & aset tervalidasi', 'AlphaCut / Canvas / Forge', 'Draft MP4 & PNG'],
+          chips: ['AlphaCut', 'Canvas', 'Forge', 'SQLite Loop-Guard'],
+          log: 'runtime="linux-vps"  db="socmagcy.db"\nrender="6-pass_compositor"  autoheal="forge_doctor.py"\nloop_guard=ACTIVE  motion_target=">=7.5"'
+        },
+        {
+          num: '04', tag: 'Veto + Owner', tagType: 'gate',
+          title: 'Audit QA Veto & #approval-gate',
+          desc: '<code>Veto</code> menilai 4 pilar (100 poin: Teknis, Visual/Motion, Brand/Caption, Retensi). Lulus minimal 85 baru boleh masuk antrean ACC manusia di <code>#approval-gate</code>.',
+          summary: 'Setiap koreksi dari manusia langsung tersimpan lewat Silent Taste Learning agar revisi yang sama tidak terulang di episode berikutnya.',
+          io: ['Draft + audit/report.json', 'Skor Veto + review Owner', 'PASS / REVISE'],
+          chips: ['Veto QA 85+', '#approval-gate', 'Silent Learning'],
+          log: 'bot=veto  channel=#qa-review\nrubric="T:25 | V:30 | B:25 | R:20"  pass_bar=">=85"\ngate="#approval-gate"  decision=PASS'
+        },
+        {
+          num: '05', tag: 'Output / Archive', tagType: 'live',
+          title: 'Ready_To_Post & Arsip SOCMAGCY',
+          desc: 'Paket final (MP4, cover 9:16, thumbnail, caption) dirapikan otomatis ke <code>Ready_To_Post</code> dan diunggah ke Google Drive arsip beserta riwayat lengkapnya.',
+          summary: 'Konten siap tayang untuk Cahaya Sutoyo dan The Midnight Protocol dengan kualitas terukur serta jejak produksi yang bisa diaudit ulang.',
+          io: ['Paket APPROVED', 'Export & archive Drive', 'Media + caption final'],
+          chips: ['Ready_To_Post', 'Cahaya Sutoyo', 'Midnight Protocol'],
+          log: 'status=READY_TO_PUBLISH  archive="SOCMAGCY_ARCHIVE"\nclients=["cahaya-sakti-motor-sutoyo", "the-midnight-protocol"]\naudit_trail=SAVED'
+        }
+      ],
+      en: [
+        {
+          num: '01', tag: 'Scout + Atlas', tagType: '',
+          title: 'Trend Research & Structured Brief',
+          desc: '<code>Scout</code> gathers real trend signals & visual DNA with 3 contrasting angles (Ride the Wave, Twist, Rule-Breaker). <code>Atlas</code> structures the Content Plan.',
+          summary: 'Zero generic brochure ideas or fabricated metrics: if live data is missing, the bot halts with WAIT_OWNER and asks for verified input.',
+          io: ['Trend signals & refs', 'Scout + Atlas plan', 'Queued brief'],
+          chips: ['Atlas', 'Scout', '3 Contrast Angles'],
+          log: 'bot=scout -> channel=#riset-trend\nangles=["ride_wave", "out_of_box", "rule_breaker"]\nhand_off=@Atlas  no_hallucination=ENFORCED'
+        },
+        {
+          num: '02', tag: 'Scope-Lock', tagType: '',
+          title: 'Client Scope & Scribe Script',
+          desc: 'Rules lock tightly inside <code>brand_kit.json</code>, <code>sop_voice.md</code>, and per-client <code>taste_ledger.md</code> before <code>Scribe</code> writes the script & caption.',
+          summary: 'Strict Client Scope-Lock stops casual AHASS tone from ever leaking into The Midnight Protocol documentary voice.',
+          io: ['brand_kit + taste_ledger', 'Scribe script & caption', 'Preflight pass'],
+          chips: ['Scribe', 'Scope-Lock', 'taste_ledger.md'],
+          log: 'scope_lock=CLIENT_ISOLATED\nloaded=["sop_voice.md", "brand_kit.json"]\nscribe_output=["hook", "script", "caption.txt"]'
+        },
+        {
+          num: '03', tag: 'Production', tagType: 'live',
+          title: 'AlphaCut, Canvas & Forge Engine',
+          desc: '<code>AlphaCut</code> renders 9:16 Reels & Shorts (Remotion Kit v2, 6-Pass Compositor). <code>Canvas</code> builds 1080×1350 carousels. <code>Forge</code> owns auto-heal & Loop-Guard.',
+          summary: 'Bot turns persist inside SQLite socmagcy.db so pipelines never spiral into bot-to-bot loops and stay resumable across long renders.',
+          io: ['Validated script & specs', 'AlphaCut / Canvas / Forge', 'Draft MP4 & PNG'],
+          chips: ['AlphaCut', 'Canvas', 'Forge', 'SQLite Loop-Guard'],
+          log: 'runtime="linux-vps"  db="socmagcy.db"\nrender="6-pass_compositor"  autoheal="forge_doctor.py"\nloop_guard=ACTIVE  motion_target=">=7.5"'
+        },
+        {
+          num: '04', tag: 'Veto + Owner', tagType: 'gate',
+          title: 'Veto QA Audit & #approval-gate',
+          desc: '<code>Veto</code> grades 4 pillars (100 pts: Tech, Visual/Motion, Brand/Caption, Retention). Only 85+ passes advance to human sign-off at <code>#approval-gate</code>.',
+          summary: 'Owner corrections record silently into taste_ledger.md so repeated mistakes disappear across subsequent runs.',
+          io: ['Draft + audit/report.json', 'Veto score + Owner ACC', 'PASS / REVISE'],
+          chips: ['Veto QA 85+', '#approval-gate', 'Silent Learning'],
+          log: 'bot=veto  channel=#qa-review\nrubric="T:25 | V:30 | B:25 | R:20"  pass_bar=">=85"\ngate="#approval-gate"  decision=PASS'
+        },
+        {
+          num: '05', tag: 'Output / Archive', tagType: 'live',
+          title: 'Ready_To_Post & SOCMAGCY Archive',
+          desc: 'Approved packs (MP4, 9:16 covers, thumbnails, captions) move cleanly into <code>Ready_To_Post</code> and sync to Google Drive archives with full traceability.',
+          summary: 'Multi-brand output ships consistently for Cahaya Sutoyo and The Midnight Protocol with measurable QA trails.',
+          io: ['APPROVED pack', 'Archive sync', 'Media + caption'],
+          chips: ['Ready_To_Post', 'Cahaya Sutoyo', 'Midnight Protocol'],
+          log: 'status=READY_TO_PUBLISH  archive="SOCMAGCY_ARCHIVE"\nclients=["cahaya-sakti-motor-sutoyo", "the-midnight-protocol"]\naudit_trail=SAVED'
+        }
+      ]
+    }
+  },
+  crm: {
+    badge: {
+      id: 'AHASS CRM · 3.900+ Data/Bln · Sheets → Supabase SQL',
+      en: 'AHASS CRM · 3,900+ Records/Mo · Sheets → Supabase SQL'
+    },
+    nodeLabels: {
+      id: ['Manual', 'Skoring', 'Queue', 'Audit', 'SQL Loop'],
+      en: ['Manual', 'Scoring', 'Queue', 'Audit', 'SQL Loop']
+    },
+    steps: {
+      id: [
+        {
+          num: '01', tag: 'Bottleneck Awal', tagType: '',
+          title: 'Follow-Up Manual & Data Tersebar',
+          desc: 'Awalnya pengiriman pengingat servis untuk ribuan pelanggan dilakukan satu per satu lewat WhatsApp, rawan terlewat dan sulit dievaluasi.',
+          summary: 'Memetakan alur kerja cabang: kapan pelanggan jatuh tempo KPB/servis reguler, siapa yang pasif, dan data apa saja yang wajib dibersihkan.',
+          io: ['Export 3.900+ baris/bln', 'Mapping alur & celah', 'Struktur master bersih'],
+          chips: ['Data Hygiene', 'Process Mapping', 'KPB / Reguler'],
+          log: 'stage=01_audit  monthly_records="3900+"\nissue=["manual_wa_click", "untracked_dormant_leads"]\ngoal="batch_outreach + traceable_conversion"'
+        },
+        {
+          num: '02', tag: 'Segmentasi', tagType: '',
+          title: 'Segmentasi & Multi-Variable Lead Scoring',
+          desc: 'Database dikelompokkan jadi Hot Prospect, Prospect, Regular, dan Passive berdasarkan usia, pekerjaan, penghasilan, jalur migrasi, dan siklus beli.',
+          summary: 'Pelanggan pasif lebih mudah dideteksi dan lead otomatis diprioritaskan agar tim sales/bengkel fokus ke segmen paling siap.',
+          io: ['Master pelanggan & nota', 'Aturan scoring Excel/Sheets', 'Antrean prioritas wilayah'],
+          chips: ['Lead Scoring', 'Segmentation', 'Google Sheets'],
+          log: 'stage=02_segment\nsegments=["HOT_PROSPECT","PROSPECT","REGULAR","PASSIVE"]\nrouting="by_territory"  active_wa_validity="48-65%"'
+        },
+        {
+          num: '03', tag: 'Automation Engine', tagType: 'live',
+          title: 'Apps Script + Fonnte API Queue Worker',
+          desc: 'Time-Driven Triggers memproses pengiriman pesan terpersonalisasi ({nama}, {nopol}, {tipe_motor}) dalam batch kecil agar aman dari timeout.',
+          summary: 'Menghilangkan klik manual berulang sekaligus menyimpan status pengiriman secara real-time untuk tindak lanjut berikutnya.',
+          io: ['Antrean segmen + template', 'Apps Script + Fonnte API', 'Log status pengiriman'],
+          chips: ['Apps Script', 'Fonnte REST API', 'Batch Queue'],
+          log: 'stage=03_queue  worker="time_driven_trigger"\nbatch_size="20-30/cycle"  placeholders=["{nama}","{nopol}"]\ntimeout_guard=ENABLED'
+        },
+        {
+          num: '04', tag: 'SOP & Review', tagType: 'gate',
+          title: 'Cek SOP Astra NOS & Pelacakan Balasan',
+          desc: 'Setiap komunikasi harian dan administrasi tindak lanjut tetap diaudit sesuai panduan SOP Astra NOS bersama tim sales dan operasional.',
+          summary: 'Nomor tidak valid dicatat untuk perapihan berkala sehingga validitas WA aktif bertahan di 48-65%.',
+          io: ['Log balasan & status WA', 'Audit SOP Astra NOS', 'Daftar perbaikan nomor'],
+          chips: ['Astra NOS SOP', 'Delivery Check', 'WA Hygiene'],
+          log: 'stage=04_check  sop="astra_nos_review"\nactive_wa_validity="48-65%"\nfeedback="flag_invalid_numbers_for_cleanup"'
+        },
+        {
+          num: '05', tag: 'Migrasi SQL & Hasil', tagType: 'live',
+          title: 'Migrasi Supabase SQL & Evaluasi 12-17%',
+          desc: 'Evaluasi bulanan melacak unit entry, konversi servis (12-17% di segmen target), dan rekap CSV Meta Business Suite sambil migrasi ke Supabase SQL.',
+          summary: 'Perpindahan bertahap dari spreadsheet ke database relasional membuat query histori dan pelaporan bulanan lebih cepat serta rapi.',
+          io: ['Log follow-up + nota', 'Supabase SQL (migrasi)', 'Matriks konversi bulanan'],
+          chips: ['Supabase SQL', 'Meta Ads CTWA', '12-17% Conv.'],
+          log: 'stage=05_loop  migration="sheets_to_supabase_sql"\ntarget_conversion="12-17%"\nmonthly_matrix=["UE","channel_perf","ctwa_csv"]'
+        }
+      ],
+      en: [
+        {
+          num: '01', tag: 'Initial Bottleneck', tagType: '',
+          title: 'Manual Follow-Ups & Scattered Data',
+          desc: 'Sending service reminders to thousands of customers one by one on WhatsApp was slow, easy to miss, and hard to evaluate.',
+          summary: 'Mapped branch workflows: when KPB or regular services come due, which leads turned dormant, and which fields needed cleanup.',
+          io: ['3,900+ rows/mo export', 'Workflow gap mapping', 'Clean master schema'],
+          chips: ['Data Hygiene', 'Process Mapping', 'KPB / Regular'],
+          log: 'stage=01_audit  monthly_records="3900+"\nissue=["manual_wa_click", "untracked_dormant_leads"]\ngoal="batch_outreach + traceable_conversion"'
+        },
+        {
+          num: '02', tag: 'Segmentation', tagType: '',
+          title: 'Segmentation & Multi-Variable Lead Scoring',
+          desc: 'Grouped customers into Hot Prospect, Prospect, Regular, and Passive using age, occupation, income, migration path, and buying cycle.',
+          summary: 'Dormant accounts surface quickly and leads route by territory so sales and service teams focus where impact is highest.',
+          io: ['Customer & invoice data', 'Sheets scoring formulas', 'Territory lead queue'],
+          chips: ['Lead Scoring', 'Segmentation', 'Google Sheets'],
+          log: 'stage=02_segment\nsegments=["HOT_PROSPECT","PROSPECT","REGULAR","PASSIVE"]\nrouting="by_territory"  active_wa_validity="48-65%"'
+        },
+        {
+          num: '03', tag: 'Automation Engine', tagType: 'live',
+          title: 'Apps Script + Fonnte API Queue Worker',
+          desc: 'Time-Driven Triggers process personalized reminders ({nama}, {nopol}, {tipe_motor}) in small batches safely under execution limits.',
+          summary: 'Replaces repetitive manual clicks while writing delivery states back to the log for follow-up tracking.',
+          io: ['Segmented queue + template', 'Apps Script + Fonnte API', 'Delivery status log'],
+          chips: ['Apps Script', 'Fonnte REST API', 'Batch Queue'],
+          log: 'stage=03_queue  worker="time_driven_trigger"\nbatch_size="20-30/cycle"  placeholders=["{nama}","{nopol}"]\ntimeout_guard=ENABLED'
+        },
+        {
+          num: '04', tag: 'SOP & Review', tagType: 'gate',
+          title: 'Astra NOS Check & Validity Tracking',
+          desc: 'Daily follow-up communication and admin logs are reviewed against Astra NOS guidelines alongside sales and operations teams.',
+          summary: 'Inactive numbers are flagged for ongoing cleansing so active WhatsApp validity stays within 48-65%.',
+          io: ['Reply & delivery logs', 'Astra NOS SOP review', 'Cleanup action list'],
+          chips: ['Astra NOS SOP', 'Delivery Check', 'WA Hygiene'],
+          log: 'stage=04_check  sop="astra_nos_review"\nactive_wa_validity="48-65%"\nfeedback="flag_invalid_numbers_for_cleanup"'
+        },
+        {
+          num: '05', tag: 'SQL Migration & Loop', tagType: 'live',
+          title: 'Supabase SQL Migration & 12-17% Loop',
+          desc: 'Monthly matrices track unit entry, targeted conversion (12-17%), and Meta Business Suite CSV recaps while migrating to Supabase SQL.',
+          summary: 'Moving gradually from spreadsheets to relational SQL keeps history queries faster, cleaner, and easier to audit.',
+          io: ['Follow-up + invoice logs', 'Supabase SQL (migrating)', 'Monthly KPI matrix'],
+          chips: ['Supabase SQL', 'Meta Ads CTWA', '12-17% Conv.'],
+          log: 'stage=05_loop  migration="sheets_to_supabase_sql"\ntarget_conversion="12-17%"\nmonthly_matrix=["UE","channel_perf","ctwa_csv"]'
+        }
+      ]
+    }
+  }
+};
+
+function buildBpStepsDom() {
+  const list = document.getElementById('bp-steps-list');
+  if (!list) return;
+  const pipe = BP_PIPELINES[bpActivePipeline];
+  const steps = pipe.steps[lang];
+  list.innerHTML = `<div class="bp-rail" aria-hidden="true"><div class="bp-rail-fill" id="bp-rail-fill"></div></div>` +
+    steps.map((s, idx) => `
+      <button type="button" class="bp-step${idx === bpActiveStep ? ' active' : (idx < bpActiveStep ? ' done' : '')}" data-step="${idx}" onclick="setBpStep(${idx})">
+        <div class="bp-step-head">
+          <span class="bp-step-num">STAGE ${s.num}</span>
+          <span class="bp-step-tag${s.tagType ? ' ' + s.tagType : ''}">${s.tag}</span>
+        </div>
+        <div class="bp-step-title">${s.title}</div>
+        <div class="bp-step-desc">${s.desc}</div>
+      </button>
+    `).join('');
+
+  if (bpObserver) bpObserver.disconnect();
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    bpObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const idx = Number(entry.target.dataset.step);
+          if (!Number.isNaN(idx) && idx !== bpActiveStep) {
+            bpActiveStep = idx;
+            updateBpStageVisuals();
+          }
+        }
+      });
+    }, { rootMargin: '-32% 0px -42% 0px', threshold: 0.1 });
+    list.querySelectorAll('.bp-step').forEach((el) => bpObserver.observe(el));
+  }
+}
+
+function updateBpStageVisuals() {
+  const pipe = BP_PIPELINES[bpActivePipeline];
+  if (!pipe) return;
+  const steps = pipe.steps[lang];
+  const s = steps[bpActiveStep];
+  if (!s) return;
+
+  const badge = document.getElementById('bp-pipeline-badge');
+  const counter = document.getElementById('bp-stage-counter');
+  const fill = document.getElementById('bp-rail-fill');
+  const titleEl = document.getElementById('bp-stage-title');
+  const sumEl = document.getElementById('bp-stage-summary');
+  const ioEl = document.getElementById('bp-stage-io');
+  const chipsEl = document.getElementById('bp-stage-chips');
+  const logEl = document.getElementById('bp-stage-log');
+  const noteEl = document.getElementById('bp-stage-note');
+  const prevBtn = document.getElementById('bp-prev-btn');
+  const nextBtn = document.getElementById('bp-next-btn');
+  if (!titleEl) return;
+
+  badge.textContent = pipe.badge[lang];
+  counter.textContent = `${s.num} / 0${steps.length}`;
+  if (fill) fill.style.height = `${((bpActiveStep + 1) / steps.length) * 100}%`;
+  titleEl.textContent = s.title;
+  sumEl.textContent = s.summary;
+  const ioLabels = lang === 'en' ? ['Input', 'Process', 'Output'] : ['Input', 'Proses', 'Output'];
+  ioEl.innerHTML = s.io.map((val, i) => `<div class="bp-io-cell"><span>${ioLabels[i]}</span><strong>${val}</strong></div>`).join('');
+  chipsEl.innerHTML = s.chips.map((c) => `<span class="bp-chip">${c}</span>`).join('');
+  logEl.textContent = s.log;
+  if (noteEl) noteEl.textContent = copy[lang].bp_note;
+  if (prevBtn) prevBtn.disabled = bpActiveStep === 0;
+  if (nextBtn) nextBtn.disabled = bpActiveStep === steps.length - 1;
+
+  document.querySelectorAll('#bp-steps-list .bp-step').forEach((btn, idx) => {
+    btn.classList.toggle('active', idx === bpActiveStep);
+    btn.classList.toggle('done', idx < bpActiveStep);
+  });
+
+  pipe.nodeLabels[lang].forEach((lbl, i) => {
+    const lblEl = document.getElementById(`bp-node-lbl-${i}`);
+    const nodeEl = document.getElementById(`bp-node-${i}`);
+    if (lblEl) lblEl.textContent = lbl;
+    if (nodeEl) {
+      nodeEl.classList.toggle('active', i === bpActiveStep);
+      nodeEl.classList.toggle('done', i < bpActiveStep);
+    }
+    if (i < 4) {
+      const edgeEl = document.getElementById(`bp-edge-${i}`);
+      if (edgeEl) edgeEl.classList.toggle('lit', i < bpActiveStep);
+    }
+  });
+}
+
+function renderBpBlueprint() {
+  const tabSoc = document.getElementById('bp-tab-socmagcy');
+  const tabCrm = document.getElementById('bp-tab-crm');
+  if (tabSoc) tabSoc.classList.toggle('active', bpActivePipeline === 'socmagcy');
+  if (tabCrm) tabCrm.classList.toggle('active', bpActivePipeline === 'crm');
+  buildBpStepsDom();
+  updateBpStageVisuals();
+}
+
+function switchBpPipeline(key) {
+  if (!BP_PIPELINES[key]) return;
+  bpActivePipeline = key;
+  bpActiveStep = 0;
+  renderBpBlueprint();
+}
+
+function setBpStep(idx) {
+  bpActiveStep = Math.max(0, Math.min(4, idx));
+  updateBpStageVisuals();
+}
+
+function stepBp(delta) {
+  setBpStep(bpActiveStep + delta);
+}
+
+/* ---------------- SCROLL PROGRESS BAR (MWG: JS fallback only if unsupported) ---------------- */
+(function initScrollProgress() {
+  const bar = document.getElementById('scroll-progress');
+  if (!bar || prefersReducedMotion || CSS.supports('animation-timeline', 'scroll()')) return;
+  let ticking = false;
+  function updateBar() {
+    const doc = document.documentElement;
+    const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateBar);
+    }
+  }, { passive: true });
+  updateBar();
+})();
+
 /* ---------------- BOOTSTRAP ---------------- */
+renderBpBlueprint();
 renderRealDash();
 renderWbTable();
 renderRegTable();
