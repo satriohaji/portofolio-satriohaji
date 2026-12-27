@@ -4,7 +4,7 @@ Portofolio web interaktif dengan arah desain **Obsidian + Warm Ember + Alabaster
 
 ## Sorotan Interaktif
 1. **Hero Editorial Berlapis & Proof Ticker**  
-   Menampilkan potret studio yang diperbarui (menjaga identitas wajah asli) di depan tipografi kondensasi `SATRIOHAJI`, dengan kartu ringkasan angka nyata (`3.900+ data/bln`, `7 bot SOCMAGCY`, `IPK 3.70 Cum Laude`), tombol fokus cepat, dan switcher bahasa `ID / EN`.
+   Menampilkan potret studio yang diperbarui (menjaga identitas wajah asli) di depan tipografi kondensasi `SATRIOHAJI`, dengan kartu ringkasan angka nyata (`3.900+ data/bln`, `7 bot SOCMAGCY`, `30+ konten/bln`), tombol fokus cepat, dan switcher bahasa `ID / EN`.
 2. **Selected Work & Alur Bisnis 7-Agent SOCMAGCY**  
    Cuplikan aset visual produksi langsung dari VPS (`Cahaya Sakti Motor Sutoyo` & `The Midnight Protocol`) plus blueprint 5 tahap interaktif (`Atlas`, `Scout`, `Scribe`, `AlphaCut`, `Canvas`, `Veto`, `Forge`) yang tersinkronisasi saat halaman di-scroll.
 3. **Web App CRM Reminder AHASS (`AHASS 07064`)**  
@@ -12,7 +12,7 @@ Portofolio web interaktif dengan arah desain **Obsidian + Warm Ember + Alabaster
 4. **SOCMAGCY: 7-Agent Reels & Motion Showcase**  
    Pemutar video vertikal 9:16 dengan filter channel (`Semua`, `Cahaya Sutoyo`, `The Midnight Protocol`), kontrol *Play/Pause*, *Mute*, *Speed* (`1.0x / 1.25x / 1.5x`), *timeline scrubber*, dan tab roster lengkap **7 bot SOCMAGCY** (`Rust + SQLite + Linux VPS`).
 5. **Rekam Jejak & Filter Keahlian**  
-   Klik kategori keahlian untuk menyorot pengalaman kerja, sistem SOCMAGCY, proyek Bitlabs, organisasi, pendidikan S1 Ilmu Komunikasi (Cum Laude, IPK 3.70, FIBAA), dan sertifikasi resmi.
+   Klik kategori keahlian untuk menyorot pengalaman kerja, sistem SOCMAGCY, proyek Bitlabs, organisasi, pendidikan S1 Ilmu Komunikasi (FIBAA), dan sertifikasi resmi.
 
 ---
 
